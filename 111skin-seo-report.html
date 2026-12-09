@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>111SKIN · Search Growth Report</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --mint-300:#7EEFC1; --mint-400:#54E399; --mint-500:#31C97A; --mint-700:#1A7A4A;
+  --ink-900:#051F21; --ink-950:#030F10;
+  --paper:#F8FAF9; --paper-sunken:#F0F4F2;
+  --teal-500:#2A8C8A;
+  --red:#D14343;
+  --border:#DDE4E7; --border-subtle:#E4EAED;
+  --ink-55:rgba(5,31,33,.55); --ink-72:rgba(5,31,33,.72); --ink-28:rgba(5,31,33,.28);
+  --ink-8:rgba(5,31,33,.08); --ink-6:rgba(5,31,33,.06);
+  --w-55:rgba(255,255,255,.55); --w-72:rgba(255,255,255,.72);
+  --sans:Geist,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --mono:"SF Mono",SFMono-Regular,ui-monospace,Consolas,monospace;
+  --shadow-l:0 24px 64px rgba(5,31,33,.18);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink-900);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+b{font-weight:600}
+
+/* progress + nav */
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:100;pointer-events:none}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--mint-400),var(--mint-300));box-shadow:0 0 8px rgba(84,227,153,.5);transition:width .05s linear}
+nav{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,5vw,48px);background:rgba(3,15,16,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07);color:#fff}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-name{font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--mint-400);display:inline-flex;align-items:center;gap:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.brand-name em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:50vw}
+.brand-name span{font-weight:500}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{color:rgba(255,255,255,.6);text-decoration:none;font-size:12.5px;font-weight:500;white-space:nowrap;transition:color .2s}
+.nav-links a:hover{color:#fff}
+
+/* sections */
+section,header{display:flex;flex-direction:column;justify-content:center;padding:96px 48px}
+header.cover,section.closing{min-height:100vh}
+.wrap{max-width:1080px;margin:0 auto;width:100%;position:relative}
+.s-dark{background:var(--ink-900);color:var(--w-72)}
+.s-paper{background:var(--paper)}
+.s-white{background:#fff}
+
+.eyebrow{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-55);display:inline-flex;align-items:center;gap:10px}
+.eyebrow.on-dark{color:var(--w-55)}
+.pulse{width:8px;height:8px;border-radius:9999px;background:var(--mint-400);box-shadow:0 0 0 4px rgba(84,227,153,.125);animation:pulse 1.8s ease-in-out infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.label{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-55)}
+.label.on-dark{color:var(--w-55)}
+h1{font-size:52px;line-height:1.05;letter-spacing:-.035em;font-weight:700;color:#fff;margin:32px 0 0;max-width:680px}
+h2{font-size:36px;line-height:1.1;letter-spacing:-.025em;font-weight:700;margin:32px 0 16px;max-width:680px}
+h3{font-size:26px;font-weight:600;letter-spacing:-.02em;margin:0}
+.lead{font-size:19px;line-height:1.65;color:var(--ink-72);max-width:680px;margin:0 0 32px}
+
+/* pills + badges */
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:9999px;font-size:12px;line-height:1.5;padding:4px 12px;background:var(--ink-6);border:1px solid var(--ink-8);color:var(--ink-55);white-space:nowrap}
+.pill b{color:var(--ink-900);font-weight:600;font-family:var(--mono);font-size:12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px}
+.badge{display:inline-flex;align-items:center;border-radius:9999px;font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;padding:1px 8px;line-height:1.6;background:rgba(84,227,153,.12);border:1px solid rgba(84,227,153,.28);color:var(--mint-700);margin-left:8px;vertical-align:1px;white-space:nowrap}
+.badge.on-dark{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.10);color:var(--w-72)}
+
+/* cover */
+.cover{position:relative;overflow:hidden;background:radial-gradient(ellipse at 60% 40%,rgba(84,227,153,.09),transparent 55%),var(--ink-900)}
+.cover .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse at 60% 40%,#000,transparent 78%);mask-image:radial-gradient(ellipse at 60% 40%,#000,transparent 78%);pointer-events:none}
+.cover p.desc{font-size:19px;line-height:1.65;color:var(--w-72);max-width:680px;margin:32px 0 0}
+.kpis{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.kpi{display:inline-flex;align-items:baseline;gap:8px;border-radius:9999px;padding:6px 14px;font-size:13px;line-height:1.4;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);color:var(--w-55);white-space:nowrap}
+.kpi b{color:var(--mint-400);font-weight:600}
+.kpi b.neg{color:#F08A8A}
+.meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:32px;font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--w-55)}
+.meta b{color:var(--w-72);font-weight:500}
+
+/* cards */
+.cards{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:28px;min-width:0}
+.s-paper .card,.s-paper .panel,.s-paper .table-wrap{border-color:var(--border-subtle)}
+.big{font-size:36px;font-weight:700;letter-spacing:-.025em;line-height:1.1;margin-top:12px;font-variant-numeric:tabular-nums;color:var(--ink-900)}
+.big.up{color:var(--mint-500)}
+.big.down{color:var(--red)}
+.big.teal{color:var(--teal-500)}
+.big.ink{color:var(--ink-900)}
+.card-text{font-size:14px;line-height:1.55;color:var(--ink-72);margin:10px 0 0}
+
+.qlist{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:0}
+.qlist li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--border-subtle);font-size:14px;color:var(--ink-72)}
+.qlist li:last-child{border-bottom:none;padding-bottom:0}
+.qlist li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qlist li b{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--ink-900);font-variant-numeric:tabular-nums}
+
+/* highlights */
+.hl{background:var(--ink-900);color:var(--w-72);border-radius:20px;padding:28px;margin-top:32px}
+.hl ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.hl li{position:relative;padding-left:22px;font-size:16px;line-height:1.55}
+.hl li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:9999px;background:var(--mint-400)}
+.hl li.neg::before{background:#F08A8A}
+.hl li b{color:#fff;font-weight:600}
+
+/* panels / charts */
+.panel{background:#fff;border:1px solid var(--border);border-radius:16px;padding:24px;min-width:0}
+.panel-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:12px}
+.legend-row{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.lg{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-72);white-space:nowrap}
+.lg b{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--ink-900)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:9999px;flex-shrink:0}
+.sw.before{background:var(--ink-28)}
+.sw.after,.sw.flyrank{background:var(--mint-500)}
+.sw.client{background:var(--teal-500)}
+.sw.other{background:var(--ink-28)}
+.charts2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.chart{position:relative;width:100%;touch-action:pan-y}
+.chart svg{display:block;overflow:visible}
+.chart text{font-family:var(--mono);font-size:11px;fill:var(--ink-55)}
+.chart .vlabel{font-family:var(--sans);font-size:12px;font-weight:600;fill:var(--ink-900)}
+.tip{position:absolute;pointer-events:none;background:var(--ink-900);color:#fff;border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.45;box-shadow:var(--shadow-l);white-space:nowrap;opacity:0;transition:opacity .12s;z-index:5}
+.tip .t-date{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--w-55)}
+.tip .t-val{font-size:14px;font-weight:600}
+.tip .t-up{color:var(--mint-400)}
+.tip .t-down{color:#F08A8A}
+.foot{font-size:12px;line-height:1.5;color:var(--ink-55);margin:16px 0 0;max-width:680px}
+.s-dark .foot{color:var(--w-55)}
+.sub-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:32px 0 16px}
+
+/* tables */
+.table-wrap{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:#fff}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;color:var(--ink-900)}
+th{text-align:left;padding:13px 16px;background:var(--paper-sunken);border-bottom:1px solid var(--border-subtle);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-55);white-space:nowrap}
+th.r{text-align:right}
+td{padding:13px 16px;border-bottom:1px solid var(--border-subtle);white-space:nowrap;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+td.num{text-align:right;font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+td.mcell{font-weight:500}
+.up{color:var(--mint-700);font-weight:600}
+.down{color:var(--red);font-weight:600}
+.muted{color:var(--ink-55)}
+.tables2{display:grid;gap:8px}
+
+/* share bar */
+.track{display:flex;height:40px;border-radius:9999px;overflow:hidden;background:var(--paper-sunken);margin-top:16px}
+.seg{height:100%;display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden}
+.seg span{font-family:var(--mono);font-size:12px;font-weight:700;white-space:nowrap}
+.seg.flyrank{background:var(--mint-500);color:var(--ink-900)}
+.seg.client{background:var(--teal-500);color:#fff}
+.seg.other{background:var(--ink-28);color:var(--ink-900)}
+.seg.narrow span{display:none}
+.section-gap{margin-top:32px}
+
+/* closing */
+.closing{text-align:center;background:radial-gradient(ellipse at 50% 40%,rgba(84,227,153,.09),transparent 60%),var(--ink-900)}
+.closing .eyebrow{justify-content:center}
+.closing .take{font-size:52px;line-height:1.05;letter-spacing:-.035em;font-weight:700;color:#fff;max-width:680px;margin:32px auto 0}
+.closing .take em{font-style:normal;color:var(--mint-400)}
+.closing .recap{font-size:19px;line-height:1.65;color:var(--w-72);max-width:680px;margin:32px auto 0}
+.closing .kpis{justify-content:center}
+
+footer{background:#030F10;color:var(--w-55);padding:56px clamp(20px,5vw,48px) 48px}
+.footer-row{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.footer-brand{display:flex;align-items:center;gap:12px;color:#fff}
+.footer-name{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:600;letter-spacing:-.01em;color:rgba(255,255,255,.86)}
+.footer-name span{color:var(--mint-400);font-weight:500}
+.footer-row p{margin-top:14px;max-width:52ch;line-height:1.6;font-size:14px;color:var(--w-72)}
+.footer-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.footer-ctas a{display:inline-flex;align-items:center;gap:8px;border-radius:9999px;padding:14px 24px;font-size:14px;text-decoration:none;white-space:nowrap}
+.cta-primary{background:var(--mint-400);color:var(--ink-900);font-weight:700}
+.cta-ghost{color:rgba(255,255,255,.9);border:1.5px solid rgba(255,255,255,.22);font-weight:600}
+.footer-meta{max-width:1080px;margin:40px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:rgba(255,255,255,.38)}
+.footer-meta .upper{text-transform:uppercase}
+
+@media (max-width:1024px){
+  section,header{padding:80px 32px}
+  nav{padding:14px 32px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .charts2{grid-template-columns:1fr}
+  .nav-links{gap:16px}
+}
+@media (max-width:720px){
+  section,header{padding:64px 20px}
+  nav{padding:12px 20px}
+  .nav-links{display:none}
+  h1,.closing .take{font-size:clamp(36px,10vw,52px)}
+  h2{font-size:26px}
+  .lead,.cover p.desc,.closing .recap{font-size:16px}
+  .cards,.cards.c3,.cards.c2{grid-template-columns:1fr}
+  .big{font-size:32px}
+  .panel{padding:20px 16px}
+  .hl{padding:24px 20px}
+  .footer-row{grid-template-columns:1fr;gap:24px}
+  .footer-ctas,.footer-meta{justify-content:flex-start}
+  th,td{padding:12px}
+  th{letter-spacing:.08em}
+}
+
+header.cover{min-height:auto;padding-top:168px;padding-bottom:112px}
+section.closing{min-height:auto;padding-top:120px;padding-bottom:120px}
+@media (max-width:720px){
+  header.cover{padding-top:120px;padding-bottom:72px}
+  section.closing{padding-top:80px;padding-bottom:80px}
+}
+
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><div id="prog"></div></div>
+<nav>
+  <div class="brand"><svg role="img" aria-label="FlyRank" viewBox="0 0 100 33" width="61" height="20" style="display:block;color:#fff"><g fill="currentColor"><path d="M0,8.6h12.7v2.3H2.8v6.1h7.4v2.2H2.8v8.4H0V8.6Z"></path><path d="M13.9,7.5h2.8v20.1h-2.8V7.5Z"></path><path d="M18.8,32.7v-2.1c.5.2,1.1.3,1.8.3s1.2-.2,1.5-.5c.4-.3.7-.8,1-1.5l.6-1.5-4.4-9.9c1.7,0,3.3,1,4,2.6l1.9,4.6,3-7.4c.6-1.6,2.2-2.6,3.9-2.6l-6,14.5c-.6,1.4-1.2,2.4-2,3-.8.6-1.8.9-3,.9s-1.8,0-2.5-.3h0Z"></path><path d="M34,8.6h7.8c2.1,0,3.6.5,4.8,1.5,1.1,1,1.7,2.4,1.7,4.3s-.4,2.6-1.1,3.5c-.8,1-1.8,1.6-3.2,2l4.3,7.7h-2.9l-4.1-7.5h-4.2v7.5h-2.8V8.6ZM41.3,17.8c1.2,0,2.2-.3,2.9-.9.7-.6,1.1-1.4,1.1-2.5s-.4-2.1-1.1-2.6c-.7-.5-1.7-.8-3-.8h-4.5v6.8h4.5,0Z"></path><path d="M50.6,26.8c-1-.8-1.4-1.9-1.4-3.3s.5-2.6,1.4-3.4c.9-.8,2.3-1.2,4-1.2s3.4.4,4.6,1.1v-.7c0-1-.3-1.8-1-2.3-.6-.5-1.6-.7-3-.7s-1.6,0-2.4.2c-.8.2-1.4.4-2.1.6v-2.2c.6-.3,1.3-.5,2.2-.6.9-.2,1.7-.2,2.6-.2,2.2,0,3.8.5,4.9,1.4,1.1,1,1.6,2.3,1.6,4v8.1h-2.6v-1.5c-.6.6-1.2,1.1-2,1.4-.8.3-1.7.5-2.9.5-1.6,0-2.9-.4-3.9-1.2h0ZM57.6,25.4c.7-.3,1.3-.8,1.6-1.4v-1.8c-1.2-.8-2.5-1.1-4-1.1s-1.9.2-2.4.6c-.5.4-.8,1-.8,1.9,0,1.6,1.1,2.4,3.2,2.4s1.7-.2,2.4-.5h0Z"></path><path d="M63.9,14.6h2.7v1.9c.6-.8,1.4-1.4,2.3-1.7.9-.4,1.9-.6,2.9-.6,1.8,0,3.1.5,3.9,1.4.9.9,1.3,2.2,1.3,3.7v8.4h-2.8v-8.1c0-2.1-1-3.2-3.1-3.2s-1.7.2-2.5.6c-.8.4-1.4,1-2,1.9v8.8h-2.8v-13.1h0Z"></path><path d="M78.9,7.5h2.8v20.1h-2.8V7.5ZM81.7,21l6.1-6.4h3.4l-6.1,6.4,6.8,6.6h-3.4l-6.7-6.6h0Z"></path><path d="M90.8.6h1.5l3.3,8.4h-1.5l-.8-1.9h-3.6l-.8,1.9h-1.6l3.4-8.4ZM92.9,5.8l-1.4-3.6-1.4,3.6h2.7ZM96.9.6h1.5v8.4h-1.5V.6Z"></path></g></svg><span class="brand-name"><span>×</span><em>111SKIN</em></span></div>
+  <div class="nav-links"><a href="#whole-site">Overview</a><a href="#daily">Daily</a><a href="#monthly">Monthly</a><a href="#sources">Sources</a><a href="#queries">Queries</a><a href="#ai">AI</a><a href="#ai-sources">AI sources</a><a href="#yoy">YoY</a><a href="#takeaway">Takeaway</a></div>
+</nav>
+
+<header class="cover s-dark" id="top">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="eyebrow on-dark"><span class="pulse" aria-hidden="true"></span><span>Search performance report</span></div>
+    <h1>Search impressions grew 36.4% after the FlyRank content launch</h1>
+    <p class="desc">How 111skin.com performed in Google Search in the 54 days after FlyRank content went live, compared with the 54 days before.</p>
+    <div class="kpis">
+      <span class="kpi"><b>+36.4%</b>impressions</span>
+      <span class="kpi"><b>+7.4%</b>clicks</span>
+      <span class="kpi"><b>32.1%</b>of last week’s clicks from FlyRank</span>
+    </div>
+    <div class="meta"><span>Before <b>Aug 22, 2026 – Oct 14, 2026</b></span><span>After <b>Oct 15, 2026 – Dec 7, 2026</b></span></div>
+  </div>
+</header>
+
+<section class="s-paper" id="whole-site">
+  <div class="wrap">
+    <div class="eyebrow"><span class="pulse" aria-hidden="true"></span><span>01 / Whole site</span></div>
+    <h2>Impressions grew 36.4% and clicks 7.4% after launch</h2>
+    <p class="lead">We compared the 54 days before FlyRank content went live with the 54 days after. The site now shows up in more searches and more AI answers, and clicks are rising fastest at the end of the period.</p>
+    <div class="pills"><span class="pill">Before · Aug 22, 2026 – Oct 14, 2026</span><span class="pill">After · Oct 15, 2026 – Dec 7, 2026</span></div>
+    <div class="cards">
+      <div class="card"><div class="label">Search clicks</div><div class="big up">+7.4%</div><p class="card-text">21,110 → 22,669. 1,559 more visits from Google Search in the same number of days.</p></div>
+      <div class="card"><div class="label">Search impressions</div><div class="big up">+36.4%</div><p class="card-text">1,415,157 → 1,929,944. Times the site appeared in Google results.</p></div>
+      <div class="card"><div class="label">AI clicks</div><div class="big up">+15.5%</div><p class="card-text">4,048 → 4,677. Visits from links inside Google's AI answers.</p></div>
+      <div class="card"><div class="label">AI impressions</div><div class="big up">+58.5%</div><p class="card-text">313,385 → 496,590. Times the site appeared in an AI answer.</p></div>
+    </div>
+    <div class="hl"><div class="label on-dark">Highlights</div><ul><li><b>Daily clicks finished at their highest level.</b> The last 7 days (Dec 1 – Dec 7) averaged 480 clicks a day, 22.7% more than the 391 a day before launch.</li><li><b>The best day came right at the end.</b> Dec 7, 2026 brought 591 clicks. The best day before launch had 526.</li><li><b>November was the turning point.</b> Daily clicks rose 26.4% over October, and daily impressions 61.9%.</li><li class="neg"><b>Click-through rate fell as reach grew.</b> CTR dropped from 1.49% to 1.17%, because impressions grew faster than clicks. Average position improved from 13.5 to 8.4.</li></ul></div>
+    <p class="foot">Search clicks and impressions come from Google Search results (Web). AI clicks and impressions come from Google's AI Overviews and AI Mode, as reported in Search Console.</p>
+  </div>
+</section>
+
+<section class="s-white" id="daily">
+  <div class="wrap">
+    <div class="eyebrow"><span class="pulse" aria-hidden="true"></span><span>02 / Daily trend</span></div>
+    <h2>Daily impressions more than doubled by early December</h2>
+    <p class="lead">Before launch, the site averaged 26,207 impressions and 391 clicks a day, and clicks were easing in early October. FlyRank pages earned their first clicks on Oct 17. Impressions climbed from early November and reached 58,329 a day in the last week, 2.2 times the pre-launch level.</p>
+    <div class="charts2">
+      <div class="panel"><div class="panel-head"><div class="label">Clicks per day</div><div class="legend-row"><span class="lg"><i class="sw before"></i>Before</span><span class="lg"><i class="sw after"></i>After</span></div></div><div class="chart" id="ch-clicks"></div></div>
+      <div class="panel"><div class="panel-head"><div class="label">Impressions per day</div><div class="legend-row"><span class="lg"><i class="sw before"></i>Before</span><span class="lg"><i class="sw after"></i>After</span></div></div><div class="chart" id="ch-imps"></div></div>
+    </div>
+    <p class="foot">An impression is one time the site appeared in Google results. Search Console also flags a Google Search update on Nov 9, 2026, which may have played a part in the November rise. Hover or tap a chart to see each day.</p>
+  </div>
+</section>
+
+<section class="s-paper" id="monthly">
+  <div class="wrap">
+    <div class="eyebrow"><span class="pulse" aria-hidden="true"></span><span>03 / Month over month</span></div>
+    <h2>Daily clicks rose 26.4% in November</h2>
+    <p class="lead">Average daily clicks by month. Using daily averages lets short months, like late August and early December, compare fairly. October 2026 is the baseline month, when the content went live.</p>
+    <div class="panel"><div class="panel-head"><div class="label">Average clicks per day</div><div class="legend-row"><span class="lg"><i class="sw before"></i>Before</span><span class="lg"><i class="sw after"></i>After</span></div></div><div class="chart" id="ch-months"></div></div>
+    <div class="sub-h"><div class="label">Monthly performance</div><span class="pill">Aug 22, 2026 – Dec 7, 2026</span></div>
+    <div class="table-wrap"><div class="table-scroll"><table><thead><tr><th>Month</th><th class="r">Clicks</th><th class="r">Clicks MoM</th><th class="r">Impressions</th><th class="r">Impressions MoM</th><th class="r">CTR</th><th class="r">Avg. position</th></tr></thead><tbody><tr><td class="mcell">Aug 2026<span class="badge">22–31</span></td><td class="num">3,740</td><td class="num"><span class="muted">—</span></td><td class="num">202,564</td><td class="num"><span class="muted">—</span></td><td class="num">1.85%</td><td class="num">7.8</td></tr><tr><td class="mcell">Sep 2026</td><td class="num">12,203</td><td class="num"><span class="up">+8.8%</span></td><td class="num">848,568</td><td class="num"><span class="up">+39.6%</span></td><td class="num">1.44%</td><td class="num">12.8</td></tr><tr><td class="mcell">Oct 2026<span class="badge">Baseline</span></td><td class="num">11,009</td><td class="num"><span class="down">−12.7%</span></td><td class="num">734,769</td><td class="num"><span class="down">−16.2%</span></td><td class="num">1.50%</td><td class="num">15.4</td></tr><tr><td class="mcell">Nov 2026</td><td class="num">13,470</td><td class="num"><span class="up">+26.4%</span></td><td class="num">1,150,898</td><td class="num"><span class="up">+61.9%</span></td><td class="num">1.17%</td><td class="num">7.5</td></tr><tr><td class="mcell">Dec 2026<span class="badge">1–7</span></td><td class="num">3,357</td><td class="num"><span class="up">+6.8%</span></td><td class="num">408,302</td><td class="num"><span class="up">+52.0%</span></td><td class="num">0.82%</td><td class="num">7.4</td></tr></tbody></table></div></div>
+    <p class="foot">MoM (month over month) compares each month's daily average with the month before, so short months compare fairly. Daily clicks fell 12.7% in October, the baseline month. That dip came from existing pages: FlyRank content only went live on Oct 15 and had just started earning clicks. Clicks then rose in November and again in early December. Average position is weighted by impressions.</p>
+  </div>
+</section>
+
+<section class="s-white" id="sources">
+  <div class="wrap">
+    <div class="eyebrow"><span class="pulse" aria-hidden="true"></span><span>04 / Traffic by content source</span></div>
+    <h2>FlyRank content earned 3,417 clicks, 15.1% of the total</h2>
+    <p class="lead">Where the site's search clicks came from after launch: FlyRank articles, the client's own blog (/blogs/111journal), and all other pages. FlyRank content grew from a few clicks a day in October to the site's fastest-growing source.</p>
+    <div class="cards c3">
+      <div class="card"><div class="label">FlyRank content</div><div class="big up">15.1%</div><p class="card-text">3,417 clicks, up from 5 before launch.</p></div>
+      <div class="card"><div class="label">Client blog</div><div class="big teal">16.3%</div><p class="card-text">3,705 clicks from /blogs/111journal, <span class="down">−25.8%</span> from 4,995.</p></div>
+      <div class="card"><div class="label">Other pages</div><div class="big ink">68.6%</div><p class="card-text">15,547 clicks from the home page, products and collections, <span class="down">−3.5%</span> from 16,110.</p></div>
+    </div>
+    <div class="section-gap"><div class="panel"><div class="legend-row"><span class="lg"><i class="sw flyrank"></i>FlyRank content <b>3,417</b></span><span class="lg"><i class="sw client"></i>Client blog <b>3,705</b></span><span class="lg"><i class="sw other"></i>Other pages <b>15,547</b></span></div><div class="track" role="img" aria-label="Share of clicks by content source"><div class="seg flyrank" style="width:15.073%" title="FlyRank content: 15.1%"><span>15.1%</span></div><div class="seg client" style="width:16.344%" title="Client blog: 16.3%"><span>16.3%</span></div><div class="seg other" style="width:68.583%" title="Other pages: 68.6%"><span>68.6%</span></div></div></div></div>
+    <div class="hl"><div class="label on-dark">Highlights</div><ul><li><b>FlyRank content now brings in about a third of daily clicks.</b> In the last 7 days it earned 32.1% of all clicks (1,079 of 3,357).</li><li><b>It grew fast once pages started ranking.</b> From 8.6 clicks a day in late October to 73 a day in November and 154 a day in early December, with 193 on Dec 7 alone.</li><li><b>Blog content overall grew.</b> All /blogs/ pages together got 7,122 clicks, up 42.4% from 5,000.</li><li class="neg"><b>The client blog declined.</b> /blogs/111journal clicks fell 25.8%. The slide started before launch: it averaged 99 clicks a day in late August, 85 in early October and 67 in early December.</li></ul></div>
+    <p class="foot">Blog numbers come from Search Console page filters, which can leave out a few rare searches, so shares are close estimates. FlyRank content is all /blogs/ clicks minus /blogs/111journal; other pages are the site total minus all /blogs/ clicks.</p>
+  </div>
+</section>
+
+<section class="s-paper" id="queries">
+  <div class="wrap">
+    <div class="eyebrow"><span class="pulse" aria-hidden="true"></span><span>05 / Search queries</span></div>
+    <h2>Non-branded clicks grew 18.7% after launch</h2>
+    <p class="lead">Branded searches are people looking for 111SKIN by name. Non-branded searches are everything else: skin concerns, ingredients and questions. Non-branded clicks grew 18.7% and now make up 59.8% of all clicks.</p>
+    <div class="cards">
+      <div class="card"><div class="label">Non-branded clicks</div><div class="big up">+18.7%</div><p class="card-text">11,413 → 13,546. Searches for skin concerns and products, not the brand name.</p></div>
+      <div class="card"><div class="label">Branded clicks</div><div class="big down">−5.9%</div><p class="card-text">9,697 → 9,123. Fewer people searched for 111SKIN by name.</p></div>
+      <div class="card"><div class="label">Non-branded share</div><div class="big up">59.8%</div><p class="card-text">Of all clicks after launch, up from 54.1% before.</p></div>
+      <div class="card"><div class="label">New queries</div><div class="big ink">668</div><p class="card-text">Non-branded searches in the top 1,000 that weren't there before, worth 1,002 clicks.</p></div>
+    </div>
+    <div class="cards c2 section-gap">
+      <div class="card"><div class="label">Top branded queries · after launch</div><ul class="qlist"><li><span>111skin</span><b>3,148</b></li><li><span>111 skin</span><b>1,479</b></li><li><span>111skin mask</span><b>181</b></li><li><span>111 skin eye patches</span><b>170</b></li><li><span>skin111</span><b>163</b></li><li><span>111skin eye patches</span><b>157</b></li><li><span>skin 111</span><b>139</b></li><li><span>111 skincare</span><b>115</b></li><li><span>111skin eye mask</span><b>95</b></li><li><span>111 skin face mask</span><b>91</b></li></ul></div>
+      <div class="card"><div class="label">Top non-branded queries · after launch</div><ul class="qlist"><li><span>dr yannis alexandrides</span><b>42</b></li><li><span>large pores on nose</span><b>41</b></li><li><span>nose pores</span><b>35</b></li><li><span>pores on nose</span><b>33</b></li><li><span>retinol for pores</span><b>30</b></li><li><span>nac benefits skin</span><b>26</b></li><li><span>how to get rid of pores on nose</span><b>21</b></li><li><span>yannis alexandrides</span><b>18</b></li><li><span>black diamond eye cream</span><b>18</b></li><li><span>enlarged pores on nose</span><b>16</b></li></ul></div>
+    </div>
+    <div class="hl"><div class="label on-dark">Highlights</div><ul><li><b>All of the growth came from non-branded search.</b> Those clicks rose 18.7%, from 11,413 to 13,546, 2,133 more in the same number of days.</li><li class="neg"><b>Brand clicks fell.</b> They dropped 5.9%, from 9,697 to 9,123, as brand impressions fell 14.8% (152,401 → 129,900).</li><li><b>Brand searches still click through well.</b> Their click-through rate rose from 6.4% to 7.0%.</li><li><b>The site answers new questions.</b> 668 of the top 1,000 non-branded searches after launch were not in the top 1,000 before, such as “glycolic acid for armpits” and “under eye red light therapy”.</li></ul></div>
+    <p class="foot">Branded means queries matching 111SKIN and its variants (111skin, 111 skin, skin111, 11 skin, iii skin, one one one skin, one eleven skin and common typos). Searches for the founder's name count as non-branded. Branded clicks come from a Search Console query filter; non-branded is the site total minus branded. New queries compare the top 1,000 non-branded queries in each period, so they are a guide, not a full count.</p>
+  </div>
+</section>
+
+<section class="s-white" id="ai">
+  <div class="wrap">
+    <div class="eyebrow"><span class="pulse" aria-hidden="true"></span><span>06 / Generative AI · Whole site</span></div>
+    <h2>AI impressions grew 58.5% after launch</h2>
+    <p class="lead">The site is showing up more often inside Google's AI answers. In the last 7 days it averaged 17,172 AI impressions a day, about 3 times the 5,803 a day before launch.</p>
+    <div class="cards c2">
+      <div class="card"><div class="label">AI clicks</div><div class="big up">+15.5%</div><p class="card-text">4,048 → 4,677. Visits from links inside Google's AI answers.</p></div>
+      <div class="card"><div class="label">AI impressions</div><div class="big up">+58.5%</div><p class="card-text">313,385 → 496,590. Times the site appeared in an AI answer.</p></div>
+    </div>
+    <div class="charts2 section-gap">
+      <div class="panel"><div class="panel-head"><div class="label">AI clicks per day</div><div class="legend-row"><span class="lg"><i class="sw before"></i>Before</span><span class="lg"><i class="sw after"></i>After</span></div></div><div class="chart" id="ch-ai-clicks"></div></div>
+      <div class="panel"><div class="panel-head"><div class="label">AI impressions per day</div><div class="legend-row"><span class="lg"><i class="sw before"></i>Before</span><span class="lg"><i class="sw after"></i>After</span></div></div><div class="chart" id="ch-ai-imps"></div></div>
+    </div>
+    <div class="sub-h"><div class="label">Month over month</div><span class="pill">Aug 22, 2026 – Dec 7, 2026</span></div>
+    <div class="table-wrap"><div class="table-scroll"><table><thead><tr><th>Month</th><th class="r">AI clicks</th><th class="r">Clicks MoM</th><th class="r">AI impressions</th><th class="r">Impressions MoM</th></tr></thead><tbody><tr><td class="mcell">Aug 2026<span class="badge">22–31</span></td><td class="num">737</td><td class="num"><span class="muted">—</span></td><td class="num">56,720</td><td class="num"><span class="muted">—</span></td></tr><tr><td class="mcell">Sep 2026</td><td class="num">2,259</td><td class="num"><span class="up">+2.2%</span></td><td class="num">185,188</td><td class="num"><span class="up">+8.8%</span></td></tr><tr><td class="mcell">Oct 2026<span class="badge">Baseline</span></td><td class="num">2,176</td><td class="num"><span class="down">−6.8%</span></td><td class="num">155,937</td><td class="num"><span class="down">−18.5%</span></td></tr><tr><td class="mcell">Nov 2026</td><td class="num">2,645</td><td class="num"><span class="up">+25.6%</span></td><td class="num">291,925</td><td class="num"><span class="up">+93.4%</span></td></tr><tr><td class="mcell">Dec 2026<span class="badge">1–7</span></td><td class="num">908</td><td class="num"><span class="up">+47.1%</span></td><td class="num">120,205</td><td class="num"><span class="up">+76.5%</span></td></tr></tbody></table></div></div>
+    <p class="foot">These are clicks and impressions from Google's AI Overviews and AI Mode, from Search Console's Generative AI report. MoM compares daily averages, so partial months compare fairly. Daily AI clicks dipped 6.8% in October, then rose 25.6% in November and 47.1% in early December.</p>
+  </div>
+</section>
+
+<section class="s-paper" id="ai-sources">
+  <div class="wrap">
+    <div class="eyebrow"><span class="pulse" aria-hidden="true"></span><span>07 / Generative AI · By content source</span></div>
+    <h2>FlyRank content earns 24.7% of AI clicks</h2>
+    <p class="lead">Which pages people click on from Google's AI answers. FlyRank articles had no AI clicks before launch and now bring in about a quarter, spread across 469 pages.</p>
+    <div class="cards c3">
+      <div class="card"><div class="label">FlyRank content</div><div class="big up">24.7%</div><p class="card-text">1,155 AI clicks and 228,378 AI impressions across 469 pages.</p></div>
+      <div class="card"><div class="label">Client blog</div><div class="big teal">34.5%</div><p class="card-text">1,615 AI clicks (<span class="down">−34.0%</span>) and 176,606 AI impressions across 220 pages.</p></div>
+      <div class="card"><div class="label">Other pages</div><div class="big ink">40.8%</div><p class="card-text">1,907 AI clicks (<span class="up">+19.1%</span>) and 136,489 AI impressions across 926 pages.</p></div>
+    </div>
+    <div class="section-gap"><div class="panel"><div class="legend-row"><span class="lg"><i class="sw flyrank"></i>FlyRank content <b>1,155</b></span><span class="lg"><i class="sw client"></i>Client blog <b>1,615</b></span><span class="lg"><i class="sw other"></i>Other pages <b>1,907</b></span></div><div class="track" role="img" aria-label="Share of AI clicks by content source"><div class="seg flyrank" style="width:24.695%" title="FlyRank content: 24.7%"><span>24.7%</span></div><div class="seg client" style="width:34.531%" title="Client blog: 34.5%"><span>34.5%</span></div><div class="seg other" style="width:40.774%" title="Other pages: 40.8%"><span>40.8%</span></div></div></div></div>
+    <div class="hl"><div class="label on-dark">Highlights</div><ul><li><b>FlyRank content leads AI clicks at the end of the period.</b> In the last 7 days it brought in 47.4% of all AI clicks (430 of 908).</li><li><b>The reach is spread wide.</b> 219 of 469 FlyRank pages earned at least one AI click.</li><li><b>Red light therapy leads.</b> FlyRank's article on red light therapy for under-eye bags is its top AI page: its two main URL versions earned 133 AI clicks.</li><li class="neg"><b>The client blog lost AI clicks.</b> /blogs/111journal AI clicks fell 34.0%, from 2,447 to 1,615.</li></ul></div>
+    <p class="foot">Shares are based on AI clicks. AI impressions and page counts come from the Pages tab of the Generative AI report for Oct 15, 2026 – Dec 7, 2026, counted per page, so they don't add up to the site total of 496,590.</p>
+  </div>
+</section>
+
+
+<section class="s-white" id="yoy">
+  <div class="wrap">
+    <div class="eyebrow"><span class="pulse" aria-hidden="true"></span><span>08 / Year-over-year traffic overview</span></div>
+    <h2>Why total traffic fell 21.3% even as blog traffic more than doubled</h2>
+    <p class="lead">Compared with the same 30 days last year, the blog added 2,684 clicks, but collections, products, pages and the home page lost 6,502 between them, most of it from people searching for 111SKIN by name. The blog growth offsets part of that loss, but this is why total traffic looks flat.</p>
+    <div class="pills"><span class="pill">Last year · Nov 8 – Dec 7, 2025</span><span class="pill">This year · Nov 8 – Dec 7, 2026</span></div>
+    <div class="cards">
+      <div class="card"><div class="label">Branded clicks</div><div class="big down">−46.9%</div><p class="card-text">10,141 → 5,384. Searches for 111SKIN by name.</p></div>
+      <div class="card"><div class="label">Collections</div><div class="big down">−44.8%</div><p class="card-text">3,503 → 1,933 clicks.</p></div>
+      <div class="card"><div class="label">Products</div><div class="big down">−40.7%</div><p class="card-text">5,534 → 3,283 clicks.</p></div>
+      <div class="card"><div class="label">Pages</div><div class="big down">−41.3%</div><p class="card-text">1,016 → 596 clicks.</p></div>
+    </div>
+    <div class="sub-h"><div class="label">Branded vs non-branded · whole site</div><span class="pill">Nov 8 – Dec 7 · 2025 vs 2026</span></div>
+    <div class="table-wrap"><div class="table-scroll"><table><thead><tr><th>Metric</th><th class="r">2025</th><th class="r">2026</th><th class="r">Change</th></tr></thead><tbody><tr><td class="mcell">Branded clicks</td><td class="num">10,141</td><td class="num">5,384</td><td class="num"><span class="down">−46.9%</span></td></tr><tr><td class="mcell">Non-branded clicks</td><td class="num">7,743</td><td class="num">8,682</td><td class="num"><span class="up">+12.1%</span></td></tr><tr><td class="mcell">Branded share of clicks</td><td class="num">56.7%</td><td class="num">38.3%</td><td class="num"><span class="muted">—</span></td></tr><tr><td class="mcell">Branded impressions</td><td class="num">103,235</td><td class="num">79,131</td><td class="num"><span class="down">−23.3%</span></td></tr><tr><td class="mcell">Branded CTR</td><td class="num">9.8%</td><td class="num">6.8%</td><td class="num"><span class="muted">—</span></td></tr><tr><td class="mcell">Branded avg. position</td><td class="num">4.1</td><td class="num">4.8</td><td class="num"><span class="muted">—</span></td></tr></tbody></table></div></div>
+    <div class="sub-h"><div class="label">Section totals</div></div>
+    <div class="table-wrap"><div class="table-scroll"><table><thead><tr><th>Section</th><th class="r">Clicks 2025 → 2026</th><th class="r">Clicks</th><th class="r">Impressions</th></tr></thead><tbody><tr><td class="mcell">Whole site</td><td class="num">17,884 → 14,066</td><td class="num"><span class="down">−21.3%</span></td><td class="num"><span class="up">+41.3%</span></td></tr><tr><td class="mcell">/blogs/</td><td class="num">2,381 → 5,065</td><td class="num"><span class="up">+112.7%</span></td><td class="num"><span class="up">+116.9%</span></td></tr><tr><td class="mcell">/collections/</td><td class="num">3,503 → 1,933</td><td class="num"><span class="down">−44.8%</span></td><td class="num"><span class="down">−30.2%</span></td></tr><tr><td class="mcell">/products/</td><td class="num">5,534 → 3,283</td><td class="num"><span class="down">−40.7%</span></td><td class="num"><span class="down">−35.3%</span></td></tr><tr><td class="mcell">/pages/</td><td class="num">1,016 → 596</td><td class="num"><span class="down">−41.3%</span></td><td class="num"><span class="down">−51.0%</span></td></tr></tbody></table></div></div>
+    <div class="sub-h"><div class="label">Biggest drops · Collections</div></div>
+    <div class="table-wrap"><div class="table-scroll"><table><thead><tr><th>Page</th><th class="r">Clicks 2025 → 2026</th><th class="r">Clicks</th><th class="r">Impressions</th><th class="r">Share of loss</th></tr></thead><tbody><tr><td class="mcell">masks</td><td class="num">1,227 → 584</td><td class="num"><span class="down">−52.4%</span></td><td class="num"><span class="down">−33.1%</span></td><td class="num">41.0%</td></tr><tr><td class="mcell">eyes-lips</td><td class="num">748 → 284</td><td class="num"><span class="down">−62.0%</span></td><td class="num"><span class="down">−45.5%</span></td><td class="num">29.6%</td></tr><tr><td class="mcell">all</td><td class="num">414 → 217</td><td class="num"><span class="down">−47.6%</span></td><td class="num"><span class="down">−32.2%</span></td><td class="num">12.5%</td></tr><tr><td class="mcell">best-sellers</td><td class="num">295 → 99</td><td class="num"><span class="down">−66.4%</span></td><td class="num"><span class="down">−50.7%</span></td><td class="num">12.5%</td></tr><tr><td class="mcell">black-diamond</td><td class="num">147 → 92</td><td class="num"><span class="down">−37.4%</span></td><td class="num"><span class="down">−54.1%</span></td><td class="num">3.5%</td></tr></tbody></table></div></div>
+    <div class="sub-h"><div class="label">Biggest drops · Products</div></div>
+    <div class="table-wrap"><div class="table-scroll"><table><thead><tr><th>Page</th><th class="r">Clicks 2025 → 2026</th><th class="r">Clicks</th><th class="r">Impressions</th><th class="r">Share of loss</th></tr></thead><tbody><tr><td class="mcell">Celestial black diamond eye mask</td><td class="num">551 → 261</td><td class="num"><span class="down">−52.6%</span></td><td class="num"><span class="down">−42.1%</span></td><td class="num">12.9%</td></tr><tr><td class="mcell">Exosome face lift</td><td class="num">262 → 58</td><td class="num"><span class="down">−77.9%</span></td><td class="num"><span class="down">−73.0%</span></td><td class="num">9.1%</td></tr><tr><td class="mcell">Rose gold mask</td><td class="num">332 → 139</td><td class="num"><span class="down">−58.1%</span></td><td class="num"><span class="down">−39.6%</span></td><td class="num">8.6%</td></tr><tr><td class="mcell">Black diamond retinol oil</td><td class="num">216 → 81</td><td class="num"><span class="down">−62.5%</span></td><td class="num"><span class="down">−28.1%</span></td><td class="num">6.0%</td></tr><tr><td class="mcell">Facelift repair serum</td><td class="num">327 → 200</td><td class="num"><span class="down">−38.8%</span></td><td class="num"><span class="down">−45.2%</span></td><td class="num">5.6%</td></tr><tr><td class="mcell">Wrinkle-erasing retinol patches</td><td class="num">169 → 78</td><td class="num"><span class="down">−53.8%</span></td><td class="num"><span class="down">−62.1%</span></td><td class="num">4.0%</td></tr></tbody></table></div></div>
+    <div class="sub-h"><div class="label">Biggest drops · Pages</div></div>
+    <div class="table-wrap"><div class="table-scroll"><table><thead><tr><th>Page</th><th class="r">Clicks 2025 → 2026</th><th class="r">Clicks</th><th class="r">Impressions</th><th class="r">Share of loss</th></tr></thead><tbody><tr><td class="mcell">the-suite</td><td class="num">93 → 0</td><td class="num"><span class="down">−100.0%</span></td><td class="num"><span class="muted">—</span></td><td class="num">22.1%</td></tr><tr><td class="mcell">faq-product-advice</td><td class="num">108 → 44</td><td class="num"><span class="down">−59.3%</span></td><td class="num"><span class="down">−51.4%</span></td><td class="num">15.2%</td></tr><tr><td class="mcell">111-harley-st</td><td class="num">61 → 0</td><td class="num"><span class="down">−100.0%</span></td><td class="num"><span class="muted">—</span></td><td class="num">14.5%</td></tr><tr><td class="mcell">selfridges</td><td class="num">47 → 7</td><td class="num"><span class="down">−85.1%</span></td><td class="num"><span class="down">−69.2%</span></td><td class="num">9.5%</td></tr><tr><td class="mcell">our-founders</td><td class="num">103 → 65</td><td class="num"><span class="down">−36.9%</span></td><td class="num"><span class="down">−56.8%</span></td><td class="num">9.0%</td></tr><tr><td class="mcell">offers</td><td class="num">77 → 58</td><td class="num"><span class="down">−24.7%</span></td><td class="num"><span class="down">−80.3%</span></td><td class="num">4.5%</td></tr></tbody></table></div></div>
+    <div class="hl"><div class="label on-dark">Highlights</div><ul>
+      <li class="neg"><b>Brand search drove the decline.</b> The site lost 4,757 branded clicks and gained 939 non-branded ones.</li>
+      <li class="neg"><b>Collections lost mostly brand traffic.</b> Branded searches account for 88% of the collections drop, and four pages (masks, eyes-lips, all, best-sellers) for about 96% of it.</li>
+      <li class="neg"><b>Two pages stopped getting clicks.</b> The Suite and 111 Harley St had no clicks this year. Worth checking whether they were removed, moved or deindexed.</li>
+      <li><b>The blog is the only section that grew.</b> /blogs/ clicks rose 112.7%, from 2,381 to 5,065, all from non-branded search.</li>
+    </ul></div>
+    <p class="foot">Branded queries match 111SKIN and its variants (111skin, 111 skin, skin111, 11 skin, iii skin, one one one skin and common typos); searches for the founder's name count as non-branded, and non-branded is the site total minus branded. Search Console doesn't report some searches, and these fall into non-branded the same way in both years. Each page's /en-us, /en-eu and /en-row versions are combined. "Share of loss" is the page's part of its section's total click drop.</p>
+  </div>
+</section>
+
+<section class="closing s-dark" id="takeaway">
+  <div class="wrap">
+    <div class="eyebrow on-dark"><span class="pulse" aria-hidden="true"></span><span>09 / Takeaway</span></div>
+    <p class="take">Search visibility grew 36.4%, led by <em>FlyRank content</em>.</p>
+    <p class="recap">In the same number of days, impressions rose 36.4% and clicks 7.4%. FlyRank articles started earning clicks within days and now bring in about a third of daily search clicks and nearly half of AI clicks. Brand clicks fell 5.9% and the client blog 25.8%, so both are worth watching as the new pages mature.</p>
+    <div class="kpis">
+      <span class="kpi"><b>+36.4%</b>impressions</span>
+      <span class="kpi"><b>+7.4%</b>clicks</span>
+      <span class="kpi"><b>32.1%</b>of last week’s clicks from FlyRank</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-row">
+    <div>
+      <div class="footer-brand"><svg role="img" aria-label="FlyRank" viewBox="0 0 100 33" width="67" height="22" style="display:block;color:#fff"><g fill="currentColor"><path d="M0,8.6h12.7v2.3H2.8v6.1h7.4v2.2H2.8v8.4H0V8.6Z"></path><path d="M13.9,7.5h2.8v20.1h-2.8V7.5Z"></path><path d="M18.8,32.7v-2.1c.5.2,1.1.3,1.8.3s1.2-.2,1.5-.5c.4-.3.7-.8,1-1.5l.6-1.5-4.4-9.9c1.7,0,3.3,1,4,2.6l1.9,4.6,3-7.4c.6-1.6,2.2-2.6,3.9-2.6l-6,14.5c-.6,1.4-1.2,2.4-2,3-.8.6-1.8.9-3,.9s-1.8,0-2.5-.3h0Z"></path><path d="M34,8.6h7.8c2.1,0,3.6.5,4.8,1.5,1.1,1,1.7,2.4,1.7,4.3s-.4,2.6-1.1,3.5c-.8,1-1.8,1.6-3.2,2l4.3,7.7h-2.9l-4.1-7.5h-4.2v7.5h-2.8V8.6ZM41.3,17.8c1.2,0,2.2-.3,2.9-.9.7-.6,1.1-1.4,1.1-2.5s-.4-2.1-1.1-2.6c-.7-.5-1.7-.8-3-.8h-4.5v6.8h4.5,0Z"></path><path d="M50.6,26.8c-1-.8-1.4-1.9-1.4-3.3s.5-2.6,1.4-3.4c.9-.8,2.3-1.2,4-1.2s3.4.4,4.6,1.1v-.7c0-1-.3-1.8-1-2.3-.6-.5-1.6-.7-3-.7s-1.6,0-2.4.2c-.8.2-1.4.4-2.1.6v-2.2c.6-.3,1.3-.5,2.2-.6.9-.2,1.7-.2,2.6-.2,2.2,0,3.8.5,4.9,1.4,1.1,1,1.6,2.3,1.6,4v8.1h-2.6v-1.5c-.6.6-1.2,1.1-2,1.4-.8.3-1.7.5-2.9.5-1.6,0-2.9-.4-3.9-1.2h0ZM57.6,25.4c.7-.3,1.3-.8,1.6-1.4v-1.8c-1.2-.8-2.5-1.1-4-1.1s-1.9.2-2.4.6c-.5.4-.8,1-.8,1.9,0,1.6,1.1,2.4,3.2,2.4s1.7-.2,2.4-.5h0Z"></path><path d="M63.9,14.6h2.7v1.9c.6-.8,1.4-1.4,2.3-1.7.9-.4,1.9-.6,2.9-.6,1.8,0,3.1.5,3.9,1.4.9.9,1.3,2.2,1.3,3.7v8.4h-2.8v-8.1c0-2.1-1-3.2-3.1-3.2s-1.7.2-2.5.6c-.8.4-1.4,1-2,1.9v8.8h-2.8v-13.1h0Z"></path><path d="M78.9,7.5h2.8v20.1h-2.8V7.5ZM81.7,21l6.1-6.4h3.4l-6.1,6.4,6.8,6.6h-3.4l-6.7-6.6h0Z"></path><path d="M90.8.6h1.5l3.3,8.4h-1.5l-.8-1.9h-3.6l-.8,1.9h-1.6l3.4-8.4ZM92.9,5.8l-1.4-3.6-1.4,3.6h2.7ZM96.9.6h1.5v8.4h-1.5V.6Z"></path></g></svg><span class="footer-name"><span>×</span>111SKIN</span></div>
+      <p>Ready to walk through the plan or see how other brands executed on theirs? Two ways to keep the conversation going.</p>
+    </div>
+    <div class="footer-ctas">
+      <a class="cta-primary" href="https://calendly.com/flyrank/30min?utm_source=report" target="_blank" rel="noreferrer">Book time →</a>
+      <a class="cta-ghost" href="https://flyrank.ai/results" target="_blank" rel="noreferrer">See live client results ↗</a>
+    </div>
+  </div>
+  <div class="footer-meta">
+    <span class="upper">Powered by FlyRank · Search &amp; AI-Visibility</span>
+    <span>© 2026 FlyRank. A 10x.ai Portfolio Company · All Rights Reserved.</span>
+  </div>
+</footer>
+<script>
+const DATA = {"before":[["2026-08-22",303,18930],["2026-08-23",384,19601],["2026-08-24",404,20031],["2026-08-25",370,20386],["2026-08-26",411,21029],["2026-08-27",431,20195],["2026-08-28",378,20062],["2026-08-29",338,20075],["2026-08-30",362,20690],["2026-08-31",359,21565],["2026-09-01",347,21785],["2026-09-02",435,23641],["2026-09-03",406,21827],["2026-09-04",381,22879],["2026-09-05",347,22423],["2026-09-06",397,23259],["2026-09-07",372,23250],["2026-09-08",526,22658],["2026-09-09",490,24616],["2026-09-10",493,21886],["2026-09-11",460,20376],["2026-09-12",365,21945],["2026-09-13",394,22694],["2026-09-14",435,22723],["2026-09-15",443,30015],["2026-09-16",463,36288],["2026-09-17",452,32628],["2026-09-18",364,37334],["2026-09-19",410,30928],["2026-09-20",470,35043],["2026-09-21",434,32270],["2026-09-22",391,34353],["2026-09-23",414,34426],["2026-09-24",365,32899],["2026-09-25",326,31641],["2026-09-26",333,32519],["2026-09-27",358,35450],["2026-09-28",384,34011],["2026-09-29",359,30658],["2026-09-30",389,32143],["2026-10-01",365,26535],["2026-10-02",334,21137],["2026-10-03",360,21430],["2026-10-04",364,21439],["2026-10-05",441,21086],["2026-10-06",432,22854],["2026-10-07",349,23907],["2026-10-08",374,31221],["2026-10-09",373,33101],["2026-10-10",329,32126],["2026-10-11",384,28874],["2026-10-12",366,33911],["2026-10-13",350,23190],["2026-10-14",346,23214]],"after":[["2026-10-15",317,24107],["2026-10-16",329,22059],["2026-10-17",300,25601],["2026-10-18",319,26034],["2026-10-19",337,22574],["2026-10-20",334,21778],["2026-10-21",355,21639],["2026-10-22",369,21558],["2026-10-23",367,20801],["2026-10-24",310,19254],["2026-10-25",338,21351],["2026-10-26",407,20218],["2026-10-27",370,19977],["2026-10-28",323,20712],["2026-10-29",354,20483],["2026-10-30",384,22030],["2026-10-31",329,20568],["2026-11-01",382,23553],["2026-11-02",408,25812],["2026-11-03",404,23104],["2026-11-04",435,24843],["2026-11-05",445,23536],["2026-11-06",352,26128],["2026-11-07",335,32578],["2026-11-08",373,38313],["2026-11-09",421,36955],["2026-11-10",395,36191],["2026-11-11",453,37901],["2026-11-12",433,35063],["2026-11-13",390,34848],["2026-11-14",439,36588],["2026-11-15",473,40874],["2026-11-16",497,40130],["2026-11-17",393,38977],["2026-11-18",429,42173],["2026-11-19",454,41257],["2026-11-20",495,41884],["2026-11-21",383,43034],["2026-11-22",538,46311],["2026-11-23",504,45325],["2026-11-24",497,44972],["2026-11-25",480,43439],["2026-11-26",462,42886],["2026-11-27",588,47167],["2026-11-28",476,48660],["2026-11-29",577,53844],["2026-11-30",559,54552],["2026-12-01",484,54822],["2026-12-02",450,54478],["2026-12-03",461,58149],["2026-12-04",436,56198],["2026-12-05",429,58563],["2026-12-06",506,64338],["2026-12-07",591,61754]],"aiBefore":[["2026-08-22",75,4832],["2026-08-23",95,4913],["2026-08-24",73,5283],["2026-08-25",65,5647],["2026-08-26",75,5635],["2026-08-27",75,5680],["2026-08-28",74,6232],["2026-08-29",72,5450],["2026-08-30",69,6026],["2026-08-31",64,7022],["2026-09-01",61,6364],["2026-09-02",55,6616],["2026-09-03",70,5487],["2026-09-04",69,6952],["2026-09-05",67,6921],["2026-09-06",92,8020],["2026-09-07",66,7348],["2026-09-08",83,6929],["2026-09-09",65,6823],["2026-09-10",83,5802],["2026-09-11",68,5837],["2026-09-12",85,5945],["2026-09-13",74,6576],["2026-09-14",75,6288],["2026-09-15",87,5725],["2026-09-16",74,6097],["2026-09-17",73,6301],["2026-09-18",46,6368],["2026-09-19",96,6491],["2026-09-20",105,6935],["2026-09-21",90,5869],["2026-09-22",82,5789],["2026-09-23",69,5229],["2026-09-24",70,4968],["2026-09-25",72,4895],["2026-09-26",67,5300],["2026-09-27",93,5789],["2026-09-28",69,5745],["2026-09-29",69,5764],["2026-09-30",84,6015],["2026-10-01",71,5013],["2026-10-02",67,4838],["2026-10-03",68,5030],["2026-10-04",88,6103],["2026-10-05",81,5478],["2026-10-06",79,5534],["2026-10-07",81,5412],["2026-10-08",70,5265],["2026-10-09",74,4775],["2026-10-10",73,4599],["2026-10-11",91,4959],["2026-10-12",68,4830],["2026-10-13",64,4839],["2026-10-14",77,4802]],"aiAfter":[["2026-10-15",63,4700],["2026-10-16",55,4535],["2026-10-17",67,4714],["2026-10-18",68,5138],["2026-10-19",63,5019],["2026-10-20",58,5133],["2026-10-21",71,4986],["2026-10-22",55,4817],["2026-10-23",93,4724],["2026-10-24",57,4492],["2026-10-25",73,5003],["2026-10-26",72,5158],["2026-10-27",70,5170],["2026-10-28",52,5551],["2026-10-29",72,5345],["2026-10-30",70,5152],["2026-10-31",65,4823],["2026-11-01",76,5518],["2026-11-02",63,5760],["2026-11-03",59,5791],["2026-11-04",67,5952],["2026-11-05",64,5694],["2026-11-06",66,6337],["2026-11-07",66,7042],["2026-11-08",84,7581],["2026-11-09",53,6909],["2026-11-10",43,6242],["2026-11-11",86,8288],["2026-11-12",82,7910],["2026-11-13",77,8349],["2026-11-14",90,9041],["2026-11-15",101,10887],["2026-11-16",94,10692],["2026-11-17",90,10860],["2026-11-18",97,12762],["2026-11-19",109,12607],["2026-11-20",94,13254],["2026-11-21",95,13191],["2026-11-22",118,12426],["2026-11-23",103,12105],["2026-11-24",109,11680],["2026-11-25",93,10667],["2026-11-26",79,10308],["2026-11-27",123,11866],["2026-11-28",122,11969],["2026-11-29",114,14193],["2026-11-30",128,16044],["2026-12-01",97,15443],["2026-12-02",117,15879],["2026-12-03",118,17348],["2026-12-04",116,16669],["2026-12-05",126,17382],["2026-12-06",153,18619],["2026-12-07",181,18865]],"months":[{"label":"Aug","sub":"22\u201331","name":"Aug 2026 (22\u201331)","v":374.0,"mom":null,"after":false},{"label":"Sep","sub":"","name":"Sep 2026","v":406.8,"mom":8.8,"after":false},{"label":"Oct","sub":"","name":"Oct 2026","v":355.1,"mom":-12.7,"after":false},{"label":"Nov","sub":"","name":"Nov 2026","v":449.0,"mom":26.4,"after":true},{"label":"Dec","sub":"1\u20137","name":"Dec 2026 (1\u20137)","v":479.6,"mom":6.8,"after":true}],"baseline":"2026-10-15"};
+const C = {mint:'#31C97A', teal:'#2A8C8A', ink:'#051F21', gray:'rgba(5,31,33,.28)', grid:'rgba(5,31,33,.06)', axis:'rgba(5,31,33,.14)'};
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const NS = 'http://www.w3.org/2000/svg';
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const short = n => n >= 1e6 ? (n/1e6).toFixed(n%1e6?1:0)+'M' : n >= 1e3 ? (n/1e3).toFixed(n%1e3?1:0).replace('.0','')+'K' : String(n);
+const dnum = s => Date.UTC(+s.slice(0,4), +s.slice(5,7)-1, +s.slice(8,10)) / 864e5;
+const dlabel = (s, y) => MON[+s.slice(5,7)-1] + ' ' + (+s.slice(8,10)) + (y ? ', ' + s.slice(0,4) : '');
+function niceMax(v){
+  const p = Math.pow(10, Math.floor(Math.log10(v)) - 1);
+  let best = null;
+  [1,2,2.5,5,10,20,25,50].forEach(k => { const step = k*p, n = Math.ceil(v/step); if (n >= 3 && n <= 6 && (!best || step*n < best.max)) best = {max: step*n, step}; });
+  return best;
+}
+function el(tag, attrs, parent){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function tipEl(host){ let t = host.querySelector('.tip'); if (!t){ t = document.createElement('div'); t.className = 'tip'; host.appendChild(t);} return t; }
+function placeTip(host, tip, x, y){
+  const w = tip.offsetWidth, h = tip.offsetHeight, W = host.clientWidth;
+  let left = x + 14; if (left + w > W) left = x - w - 14; if (left < 0) left = Math.max(0, Math.min(W - w, x - w/2));
+  let top = y - h - 12; if (top < 0) top = y + 14;
+  tip.style.left = left + 'px'; tip.style.top = top + 'px'; tip.style.opacity = 1;
+}
+/* line chart: series = [{pts:[[date,val]], color}] */
+function lineChart(host, series, o){
+  const draw = () => {
+    host.querySelectorAll('svg').forEach(s => s.remove());
+    const W = host.clientWidth, H = o.height || 260;
+    const m = {t: 34, r: 12, b: 28, l: 44};
+    const all = series.flatMap(s => s.pts);
+    const x0 = dnum(all[0][0]), x1 = dnum(all[all.length-1][0]);
+    const vmax = Math.max(...all.map(p => p[1]));
+    const {max, step} = niceMax(vmax * 1.04);
+    const X = d => m.l + (dnum(d) - x0) / (x1 - x0) * (W - m.l - m.r);
+    const Y = v => m.t + (1 - v / max) * (H - m.t - m.b);
+    const svg = el('svg', {width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': o.aria}, null);
+    host.insertBefore(svg, host.firstChild);
+    for (let v = 0; v <= max + 1e-9; v += step){
+      el('line', {x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: v === 0 ? C.axis : C.grid}, svg);
+      el('text', {x: m.l - 8, y: Y(v) + 4, 'text-anchor': 'end'}, svg).textContent = short(v);
+    }
+    // month ticks
+    const months = []; let prevKey = '';
+    all.forEach(p => { const k = p[0].slice(0,7); if (k !== prevKey && p[0].slice(8) === '01'){ months.push(p[0]); } prevKey = k; });
+    const every = months.length <= 5 ? 1 : W < 380 ? 3 : W < 560 ? 2 : 1;
+    months.forEach((d, i) => {
+      if (i % every) return;
+      const lbl = MON[+d.slice(5,7)-1] + (d.slice(5,7) === '01' ? " ’" + d.slice(2,4) : '');
+      el('text', {x: X(d), y: H - 8, 'text-anchor': 'middle'}, svg).textContent = lbl;
+    });
+    // baseline
+    if (o.baseline){
+      const bx = X(o.baseline);
+      el('line', {x1: bx, x2: bx, y1: m.t - 6, y2: H - m.b, stroke: C.ink, 'stroke-opacity': .5, 'stroke-dasharray': '4 4'}, svg);
+      const txt = 'Baseline', tw = txt.length * 6.1 + 18;
+      let lx = bx - tw/2; lx = Math.max(m.l, Math.min(W - m.r - tw, lx));
+      el('rect', {x: lx, y: 2, width: tw, height: 20, rx: 10, fill: C.ink}, svg);
+      const t = el('text', {x: lx + tw/2, y: 16, 'text-anchor': 'middle'}, svg); t.textContent = txt; t.style.fill = '#fff'; t.style.fontSize = '10.5px';
+    }
+    series.forEach(s => {
+      const d = (s.lead ? [s.lead, ...s.pts] : s.pts).map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('');
+      el('path', {d, fill: 'none', stroke: s.color, 'stroke-width': s.width || 1.75, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}, svg);
+    });
+    // value label
+    if (o.label){
+      const [ld, lv] = o.label, lx = X(ld), ly = Y(lv);
+      el('circle', {cx: lx, cy: ly, r: 4, fill: C.mint, stroke: '#fff', 'stroke-width': 2}, svg);
+      const nearRight = lx > W - 90;
+      const t = el('text', {x: nearRight ? lx - 8 : lx, y: ly - 10, 'text-anchor': nearRight ? 'end' : 'middle', class: 'vlabel'}, svg);
+      t.textContent = fmt(lv);
+    }
+    // hover
+    const hl = el('line', {y1: m.t, y2: H - m.b, stroke: C.ink, 'stroke-opacity': 0, 'stroke-width': 1}, svg);
+    const dot = el('circle', {r: 4, fill: C.ink, stroke: '#fff', 'stroke-width': 2, opacity: 0}, svg);
+    const tip = tipEl(host);
+    const move = ev => {
+      const r = svg.getBoundingClientRect(), px = ev.clientX - r.left;
+      if (px < m.l - 4 || px > W - m.r + 4){ leave(); return; }
+      let best = null, bd = 1e9, bs = null;
+      series.forEach(s => s.pts.forEach(p => { const dd = Math.abs(X(p[0]) - px); if (dd < bd){ bd = dd; best = p; bs = s; } }));
+      const cx = X(best[0]), cy = Y(best[1]);
+      hl.setAttribute('x1', cx); hl.setAttribute('x2', cx); hl.setAttribute('stroke-opacity', .25);
+      dot.setAttribute('cx', cx); dot.setAttribute('cy', cy); dot.setAttribute('fill', bs.color === C.gray ? C.ink : bs.color); dot.setAttribute('opacity', 1);
+      tip.innerHTML = `<div class="t-date">${dlabel(best[0], true)}${bs.name ? ' · ' + bs.name : ''}</div><div class="t-val">${fmt(best[1])} ${o.unit}</div>`;
+      placeTip(host, tip, cx, cy);
+    };
+    const leave = () => { tip.style.opacity = 0; hl.setAttribute('stroke-opacity', 0); dot.setAttribute('opacity', 0); };
+    svg.addEventListener('pointermove', move); svg.addEventListener('pointerdown', move); svg.addEventListener('pointerleave', leave);
+  };
+  draw(); return draw;
+}
+function barChart(host, bars){
+  const draw = () => {
+    host.querySelectorAll('svg').forEach(s => s.remove());
+    const W = host.clientWidth, H = 280, m = {t: 34, r: 8, b: 44, l: 44};
+    const {max, step} = niceMax(Math.max(...bars.map(b => b.v)) * 1.04);
+    const n = bars.length, slot = (W - m.l - m.r) / n, bw = Math.min(56, slot * 0.64);
+    const Y = v => m.t + (1 - v / max) * (H - m.t - m.b);
+    const svg = el('svg', {width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Average daily clicks by month'}, null);
+    host.insertBefore(svg, host.firstChild);
+    for (let v = 0; v <= max + 1e-9; v += step){
+      el('line', {x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: v === 0 ? C.axis : C.grid}, svg);
+      el('text', {x: m.l - 8, y: Y(v) + 4, 'text-anchor': 'end'}, svg).textContent = short(v);
+    }
+    const firstAfter = bars.findIndex(b => b.after);
+    const bxl = m.l + slot * firstAfter;
+    el('line', {x1: bxl, x2: bxl, y1: m.t - 6, y2: H - m.b, stroke: C.ink, 'stroke-opacity': .5, 'stroke-dasharray': '4 4'}, svg);
+    const txt = 'Baseline', tw = txt.length * 6.1 + 18;
+    let lx = Math.max(m.l, Math.min(W - m.r - tw, bxl - tw/2));
+    el('rect', {x: lx, y: 2, width: tw, height: 20, rx: 10, fill: C.ink}, svg);
+    const lt = el('text', {x: lx + tw/2, y: 16, 'text-anchor': 'middle'}, svg); lt.textContent = txt; lt.style.fill = '#fff'; lt.style.fontSize = '10.5px';
+    const showAll = slot >= 40;
+    const tip = tipEl(host);
+    bars.forEach((b, i) => {
+      const cx = m.l + slot * i + slot / 2, y = Y(b.v);
+      const rr = Math.min(6, bw/4, (Y(0) - y)), x0 = cx - bw/2, yb = Y(0);
+      el('path', {d: `M${x0} ${yb}V${y+rr}Q${x0} ${y} ${x0+rr} ${y}H${x0+bw-rr}Q${x0+bw} ${y} ${x0+bw} ${y+rr}V${yb}Z`, fill: b.after ? C.mint : C.gray}, svg);
+      if (showAll || i === n - 1 || i === 0){
+        const t = el('text', {x: cx, y: y - 8, 'text-anchor': 'middle', class: 'vlabel'}, svg); t.textContent = fmt(b.v);
+        if (!showAll) t.style.fontSize = '11px';
+      }
+      const showX = slot >= 34 || i % 2 === 0 || i === n - 1;
+      if (showX){
+        el('text', {x: cx, y: H - 24, 'text-anchor': 'middle'}, svg).textContent = b.label;
+        if (b.sub && slot >= 34){ const s = el('text', {x: cx, y: H - 10, 'text-anchor': 'middle'}, svg); s.textContent = b.sub; s.style.fontSize = '9.5px'; }
+      }
+      const hit = el('rect', {x: m.l + slot * i, y: m.t, width: slot, height: H - m.t - m.b, fill: 'transparent'}, svg);
+      const show = () => {
+        const mom = b.mom === null ? '<span style="color:rgba(255,255,255,.55)">First month in view</span>' : `<span class="${b.mom >= 0 ? 't-up' : 't-down'}">${b.mom > 0 ? '+' : b.mom < 0 ? '−' : ''}${Math.abs(b.mom).toFixed(1)}% MoM</span>`;
+        tip.innerHTML = `<div class="t-date">${b.name} · ${b.after ? 'After' : 'Before'}</div><div class="t-val">${fmt(b.v)} clicks / day</div><div>${mom}</div>`;
+        placeTip(host, tip, cx, y);
+      };
+      hit.addEventListener('pointerenter', show); hit.addEventListener('pointerdown', show);
+      hit.addEventListener('pointerleave', () => tip.style.opacity = 0);
+    });
+  };
+  draw(); return draw;
+}
+const before = DATA.before, after = DATA.after, aB = DATA.aiBefore, aA = DATA.aiAfter;
+const last = a => a[a.length-1];
+const draws = [
+  lineChart(document.getElementById('ch-clicks'), [
+    {pts: before.map(r => [r[0], r[1]]), color: C.gray, name: 'Before'},
+    {lead: last(before.map(r => [r[0], r[1]])), pts: after.map(r => [r[0], r[1]]), color: C.mint, name: 'After', width: 2}
+  ], {baseline: DATA.baseline, unit: 'clicks', aria: 'Clicks per day', label: [last(after)[0], last(after)[1]]}),
+  lineChart(document.getElementById('ch-imps'), [
+    {pts: before.map(r => [r[0], r[2]]), color: C.gray, name: 'Before'},
+    {lead: last(before.map(r => [r[0], r[2]])), pts: after.map(r => [r[0], r[2]]), color: C.mint, name: 'After', width: 2}
+  ], {baseline: DATA.baseline, unit: 'impressions', aria: 'Impressions per day', label: [last(after)[0], last(after)[2]]}),
+  barChart(document.getElementById('ch-months'), DATA.months),
+  lineChart(document.getElementById('ch-ai-clicks'), [
+    {pts: aB.map(r => [r[0], r[1]]), color: C.gray, name: 'Before'},
+    {lead: last(aB.map(r => [r[0], r[1]])), pts: aA.map(r => [r[0], r[1]]), color: C.mint, name: 'After', width: 2}
+  ], {baseline: DATA.baseline, unit: 'AI clicks', aria: 'AI clicks per day', label: [last(aA)[0], last(aA)[1]]}),
+  lineChart(document.getElementById('ch-ai-imps'), [
+    {pts: aB.map(r => [r[0], r[2]]), color: C.gray, name: 'Before'},
+    {lead: last(aB.map(r => [r[0], r[2]])), pts: aA.map(r => [r[0], r[2]]), color: C.mint, name: 'After', width: 2}
+  ], {baseline: DATA.baseline, unit: 'AI impressions', aria: 'AI impressions per day', label: [last(aA)[0], last(aA)[2]]})
+];
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { draws.forEach(d => d()); fitSegs(); }, 120); });
+function fitSegs(){ document.querySelectorAll('.seg').forEach(s => { s.classList.remove('narrow'); const sp = s.querySelector('span'); if (sp.scrollWidth + 12 > s.clientWidth) s.classList.add('narrow'); }); }
+fitSegs();
+const prog = document.getElementById('prog');
+window.addEventListener('scroll', () => { const h = document.documentElement; prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%'; }, {passive: true});
+
+</script>
+</body>
+</html>
