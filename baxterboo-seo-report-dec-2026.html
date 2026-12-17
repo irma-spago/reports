@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baxter Boo · Search Performance Report</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+--mint-300:#7EEFC1; --mint-400:#54E399; --mint-500:#31C97A; --mint-700:#1A7A4A;
+--ink-900:#051F21; --ink-950:#030F10;
+--paper:#F8FAF9; --paper-sunken:#F0F4F2;
+--teal-500:#2A8C8A;
+--red:#D14343;
+--border:#DDE4E7; --border-subtle:#E4EAED;
+--ink-55:rgba(5,31,33,.55); --ink-72:rgba(5,31,33,.72); --ink-28:rgba(5,31,33,.28);
+--ink-8:rgba(5,31,33,.08); --ink-6:rgba(5,31,33,.06);
+--w-55:rgba(255,255,255,.55); --w-72:rgba(255,255,255,.72);
+--sans:Geist,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+--mono:"SF Mono",SFMono-Regular,ui-monospace,Consolas,monospace;
+--shadow-l:0 24px 64px rgba(5,31,33,.18);
+color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink-900);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+b{font-weight:600}
+
+/* progress + nav */
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:100;pointer-events:none}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--mint-400),var(--mint-300));box-shadow:0 0 8px rgba(84,227,153,.5);transition:width .05s linear}
+nav{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,5vw,48px);background:rgba(3,15,16,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07);color:#fff}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-name{font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--mint-400);display:inline-flex;align-items:center;gap:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.brand-name em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:50vw}
+.brand-name span{font-weight:500}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{color:rgba(255,255,255,.6);text-decoration:none;font-size:12.5px;font-weight:500;white-space:nowrap;transition:color .2s}
+.nav-links a:hover{color:#fff}
+
+/* sections */
+section,header{display:flex;flex-direction:column;justify-content:center;padding:96px 48px}
+header.cover,section.closing{min-height:100vh}
+.wrap{max-width:1080px;margin:0 auto;width:100%;position:relative}
+.s-dark{background:var(--ink-900);color:var(--w-72)}
+.s-paper{background:var(--paper)}
+.s-white{background:#fff}
+
+.eyebrow{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-55);display:inline-flex;align-items:center;gap:10px}
+.eyebrow.on-dark{color:var(--w-55)}
+.pulse{width:8px;height:8px;border-radius:9999px;background:var(--mint-400);box-shadow:0 0 0 4px rgba(84,227,153,.125);animation:pulse 1.8s ease-in-out infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.label{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-55)}
+.label.on-dark{color:var(--w-55)}
+h1{font-size:52px;line-height:1.05;letter-spacing:-.035em;font-weight:700;color:#fff;margin:32px 0 0;max-width:680px}
+h2{font-size:36px;line-height:1.1;letter-spacing:-.025em;font-weight:700;margin:32px 0 16px;max-width:680px}
+h3{font-size:26px;font-weight:600;letter-spacing:-.02em;margin:0}
+.lead{font-size:19px;line-height:1.65;color:var(--ink-72);max-width:680px;margin:0 0 32px}
+
+/* pills + badges */
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:9999px;font-size:12px;line-height:1.5;padding:4px 12px;background:var(--ink-6);border:1px solid var(--ink-8);color:var(--ink-55);white-space:nowrap}
+.pill b{color:var(--ink-900);font-weight:600;font-family:var(--mono);font-size:12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px}
+.badge{display:inline-flex;align-items:center;border-radius:9999px;font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;padding:1px 8px;line-height:1.6;background:rgba(84,227,153,.12);border:1px solid rgba(84,227,153,.28);color:var(--mint-700);margin-left:8px;vertical-align:1px;white-space:nowrap}
+.badge.on-dark{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.10);color:var(--w-72)}
+
+/* cover */
+.cover{position:relative;overflow:hidden;background:radial-gradient(ellipse at 60% 40%,rgba(84,227,153,.09),transparent 55%),var(--ink-900)}
+.cover .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse at 60% 40%,#000,transparent 78%);mask-image:radial-gradient(ellipse at 60% 40%,#000,transparent 78%);pointer-events:none}
+.cover p.desc{font-size:19px;line-height:1.65;color:var(--w-72);max-width:680px;margin:32px 0 0}
+.kpis{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.kpi{display:inline-flex;align-items:baseline;gap:8px;border-radius:9999px;padding:6px 14px;font-size:13px;line-height:1.4;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);color:var(--w-55);white-space:nowrap}
+.kpi b{color:var(--mint-400);font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:32px;font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--w-55)}
+.meta b{color:var(--w-72);font-weight:500}
+
+/* cards */
+.cards{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:28px;min-width:0}
+.s-paper .card,.s-paper .panel,.s-paper .table-wrap{border-color:var(--border-subtle)}
+.big{font-size:36px;font-weight:700;letter-spacing:-.025em;line-height:1.1;margin-top:12px;font-variant-numeric:tabular-nums;color:var(--ink-900)}
+.big.up{color:var(--mint-500)} .big.down{color:var(--red)} .big.teal{color:var(--teal-500)} .big.ink{color:var(--ink-900)}
+.card-text{font-size:14px;line-height:1.55;color:var(--ink-72);margin:10px 0 0}
+
+.qlist{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:0}
+.qlist li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--border-subtle);font-size:14px;color:var(--ink-72)}
+.qlist li:last-child{border-bottom:none;padding-bottom:0}
+.qlist li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qlist li b{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--ink-900);font-variant-numeric:tabular-nums}
+
+/* highlights */
+.hl{background:var(--ink-900);color:var(--w-72);border-radius:20px;padding:28px;margin-top:32px}
+.hl ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.hl li{position:relative;padding-left:22px;font-size:16px;line-height:1.55}
+.hl li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:9999px;background:var(--mint-400)}
+.hl li b{color:#fff;font-weight:600}
+
+/* panels / charts */
+.panel{background:#fff;border:1px solid var(--border);border-radius:16px;padding:24px;min-width:0}
+.panel-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:12px}
+.legend-row{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.lg{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-72);white-space:nowrap}
+.lg b{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--ink-900)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:9999px;flex-shrink:0}
+.sw.before{background:var(--ink-28)} .sw.after,.sw.flyrank{background:var(--mint-500)} .sw.client{background:var(--teal-500)} .sw.other{background:var(--ink-28)}
+.charts2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.chart{position:relative;width:100%;touch-action:pan-y}
+.chart svg{display:block;overflow:visible}
+.chart text{font-family:var(--mono);font-size:11px;fill:var(--ink-55)}
+.chart .vlabel{font-family:var(--sans);font-size:12px;font-weight:600;fill:var(--ink-900)}
+.tip{position:absolute;pointer-events:none;background:var(--ink-900);color:#fff;border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.45;box-shadow:var(--shadow-l);white-space:nowrap;opacity:0;transition:opacity .12s;z-index:5}
+.tip .t-date{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--w-55)}
+.tip .t-val{font-size:14px;font-weight:600}
+.tip .t-up{color:var(--mint-400)} .tip .t-down{color:#F08A8A}
+.foot{font-size:12px;line-height:1.5;color:var(--ink-55);margin:16px 0 0;max-width:680px}
+.s-dark .foot{color:var(--w-55)}
+.sub-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:32px 0 16px}
+
+/* tables */
+.table-wrap{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:#fff}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;color:var(--ink-900)}
+th{text-align:left;padding:13px 16px;background:var(--paper-sunken);border-bottom:1px solid var(--border-subtle);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-55);white-space:nowrap}
+th.r{text-align:right}
+td{padding:13px 16px;border-bottom:1px solid var(--border-subtle);white-space:nowrap;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+td.num{text-align:right;font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+td.mcell{font-weight:500}
+.up{color:var(--mint-700);font-weight:600} .down{color:var(--red);font-weight:600} .muted{color:var(--ink-55)}
+.tables2{display:grid;gap:8px}
+
+/* share bar */
+.track{display:flex;height:40px;border-radius:9999px;overflow:hidden;background:var(--paper-sunken);margin-top:16px}
+.seg{height:100%;display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden}
+.seg span{font-family:var(--mono);font-size:12px;font-weight:700;white-space:nowrap}
+.seg.flyrank{background:var(--mint-500);color:var(--ink-900)}
+.seg.client{background:var(--teal-500);color:#fff}
+.seg.other{background:var(--ink-28);color:var(--ink-900)}
+.seg.narrow span{display:none}
+.section-gap{margin-top:32px}
+
+/* closing */
+.closing{text-align:center;background:radial-gradient(ellipse at 50% 40%,rgba(84,227,153,.09),transparent 60%),var(--ink-900)}
+.closing .eyebrow{justify-content:center}
+.closing .take{font-size:52px;line-height:1.05;letter-spacing:-.035em;font-weight:700;color:#fff;max-width:680px;margin:32px auto 0}
+.closing .take em{font-style:normal;color:var(--mint-400)}
+.closing .recap{font-size:19px;line-height:1.65;color:var(--w-72);max-width:680px;margin:32px auto 0}
+.closing .kpis{justify-content:center}
+
+footer{background:#030F10;color:var(--w-55);padding:56px clamp(20px,5vw,48px) 48px}
+.footer-row{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.footer-brand{display:flex;align-items:center;gap:12px;color:#fff}
+.footer-name{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:600;letter-spacing:-.01em;color:rgba(255,255,255,.86)}
+.footer-name span{color:var(--mint-400);font-weight:500}
+.footer-row p{margin-top:14px;max-width:52ch;line-height:1.6;font-size:14px;color:var(--w-72)}
+.footer-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.footer-ctas a{display:inline-flex;align-items:center;gap:8px;border-radius:9999px;padding:14px 24px;font-size:14px;text-decoration:none;white-space:nowrap}
+.cta-primary{background:var(--mint-400);color:var(--ink-900);font-weight:700}
+.cta-ghost{color:rgba(255,255,255,.9);border:1.5px solid rgba(255,255,255,.22);font-weight:600}
+.footer-meta{max-width:1080px;margin:40px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:rgba(255,255,255,.38)}
+.footer-meta .upper{text-transform:uppercase}
+
+@media (max-width:1024px){
+section,header{padding:80px 32px}
+nav{padding:14px 32px}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.charts2{grid-template-columns:1fr}
+.nav-links{gap:16px}
+}
+@media (max-width:720px){
+section,header{padding:64px 20px}
+nav{padding:12px 20px}
+.nav-links{display:none}
+h1,.closing .take{font-size:clamp(36px,10vw,52px)}
+h2{font-size:26px}
+.lead,.cover p.desc,.closing .recap{font-size:16px}
+.cards,.cards.c3,.cards.c2{grid-template-columns:1fr}
+.big{font-size:32px}
+.panel{padding:20px 16px}
+.hl{padding:24px 20px}
+.footer-row{grid-template-columns:1fr;gap:24px}
+.footer-ctas,.footer-meta{justify-content:flex-start}
+th,td{padding:12px}
+th{letter-spacing:.08em}
+}
+
+header.cover{min-height:auto;padding-top:168px;padding-bottom:112px}
+section.closing{min-height:auto;padding-top:120px;padding-bottom:120px}
+@media (max-width:720px){
+header.cover{padding-top:120px;padding-bottom:72px}
+section.closing{padding-top:80px;padding-bottom:80px}
+}
+
+/* Baxter Boo additions */
+.sw.blog{background:var(--mint-500)} .sw.cat{background:var(--teal-500)} .sw.prod{background:var(--mint-700)}
+.seg.blog{background:var(--mint-500);color:var(--ink-900)} .seg.cat{background:var(--teal-500);color:#fff} .seg.prod{background:var(--mint-700);color:#fff}
+.big.deep{color:var(--mint-700)}
+.kpi b.down{color:#F08A8A}
+.chart .vlabel{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.qcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
+.card-text .down,.card-text .up{font-weight:600}
+@media (max-width:720px){.qcols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><div id="prog"></div></div>
+<nav>
+<div class="brand"><svg role="img" aria-label="FlyRank" viewBox="0 0 100 33" width="61" height="20" style="display:block;color:#fff"><g fill="currentColor"><path d="M0,8.6h12.7v2.3H2.8v6.1h7.4v2.2H2.8v8.4H0V8.6Z"></path><path d="M13.9,7.5h2.8v20.1h-2.8V7.5Z"></path><path d="M18.8,32.7v-2.1c.5.2,1.1.3,1.8.3s1.2-.2,1.5-.5c.4-.3.7-.8,1-1.5l.6-1.5-4.4-9.9c1.7,0,3.3,1,4,2.6l1.9,4.6,3-7.4c.6-1.6,2.2-2.6,3.9-2.6l-6,14.5c-.6,1.4-1.2,2.4-2,3-.8.6-1.8.9-3,.9s-1.8,0-2.5-.3h0Z"></path><path d="M34,8.6h7.8c2.1,0,3.6.5,4.8,1.5,1.1,1,1.7,2.4,1.7,4.3s-.4,2.6-1.1,3.5c-.8,1-1.8,1.6-3.2,2l4.3,7.7h-2.9l-4.1-7.5h-4.2v7.5h-2.8V8.6ZM41.3,17.8c1.2,0,2.2-.3,2.9-.9.7-.6,1.1-1.4,1.1-2.5s-.4-2.1-1.1-2.6c-.7-.5-1.7-.8-3-.8h-4.5v6.8h4.5,0Z"></path><path d="M50.6,26.8c-1-.8-1.4-1.9-1.4-3.3s.5-2.6,1.4-3.4c.9-.8,2.3-1.2,4-1.2s3.4.4,4.6,1.1v-.7c0-1-.3-1.8-1-2.3-.6-.5-1.6-.7-3-.7s-1.6,0-2.4.2c-.8.2-1.4.4-2.1.6v-2.2c.6-.3,1.3-.5,2.2-.6.9-.2,1.7-.2,2.6-.2,2.2,0,3.8.5,4.9,1.4,1.1,1,1.6,2.3,1.6,4v8.1h-2.6v-1.5c-.6.6-1.2,1.1-2,1.4-.8.3-1.7.5-2.9.5-1.6,0-2.9-.4-3.9-1.2h0ZM57.6,25.4c.7-.3,1.3-.8,1.6-1.4v-1.8c-1.2-.8-2.5-1.1-4-1.1s-1.9.2-2.4.6c-.5.4-.8,1-.8,1.9,0,1.6,1.1,2.4,3.2,2.4s1.7-.2,2.4-.5h0Z"></path><path d="M63.9,14.6h2.7v1.9c.6-.8,1.4-1.4,2.3-1.7.9-.4,1.9-.6,2.9-.6,1.8,0,3.1.5,3.9,1.4.9.9,1.3,2.2,1.3,3.7v8.4h-2.8v-8.1c0-2.1-1-3.2-3.1-3.2s-1.7.2-2.5.6c-.8.4-1.4,1-2,1.9v8.8h-2.8v-13.1h0Z"></path><path d="M78.9,7.5h2.8v20.1h-2.8V7.5ZM81.7,21l6.1-6.4h3.4l-6.1,6.4,6.8,6.6h-3.4l-6.7-6.6h0Z"></path><path d="M90.8.6h1.5l3.3,8.4h-1.5l-.8-1.9h-3.6l-.8,1.9h-1.6l3.4-8.4ZM92.9,5.8l-1.4-3.6-1.4,3.6h2.7ZM96.9.6h1.5v8.4h-1.5V.6Z"></path></g></svg><span class="brand-name"><span>×</span><em>Baxter Boo</em></span></div>
+<div class="nav-links">
+<a href="#whole-site">Overview</a><a href="#daily">Daily</a><a href="#weekly">Weekly</a><a href="#page-types">Page types</a><a href="#queries">Queries</a><a href="#ai">AI</a><a href="#ai-pages">AI pages</a><a href="#takeaway">Takeaway</a>
+</div>
+</nav>
+
+<header class="cover s-dark" id="top">
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="wrap">
+<div class="eyebrow on-dark"><span class="pulse" aria-hidden="true"></span><span>Search performance report</span></div>
+<h1>Blog and AI traffic grew as Halloween demand faded</h1>
+<p class="desc">How baxterboo.com performed in Google Search in the last 30 days, compared with the 30 days before. The earlier period included the run-up to Halloween, Baxter Boo's busiest costume season.</p>
+<div class="kpis">
+<span class="kpi"><b class="down">−11.7%</b>search clicks</span>
+<span class="kpi"><b>+7.3%</b>blog clicks</span>
+<span class="kpi"><b>+8.6%</b>AI clicks</span>
+</div>
+<div class="meta"><span>Previous <b>Oct 17, 2026 – Nov 15, 2026</b></span><span>Current <b>Nov 16, 2026 – Dec 15, 2026</b></span></div>
+</div>
+</header>
+<section class="s-paper" id="whole-site">
+<div class="wrap">
+<div class="eyebrow"><span class="pulse" aria-hidden="true"></span><span>01 / Whole site</span></div>
+<h2>Clicks fell 11.7% after the Halloween peak, while impressions held steady</h2>
+<p class="lead">The site showed up in Google about as often as before, but fewer of those searches turned into visits. Most of the drop came from Halloween costume searches, which peaked in the previous period. Clicks from Google's AI answers grew.</p>
+<div class="pills"><span class="pill">Previous · Oct 17, 2026 – Nov 15, 2026</span><span class="pill">Current · Nov 16, 2026 – Dec 15, 2026</span></div>
+<div class="cards"><div class="card"><div class="label">Search clicks</div><div class="big down">−11.7%</div><p class="card-text">8,231 → 7,265. 966 fewer visits from Google Search.</p></div><div class="card"><div class="label">Search impressions</div><div class="big down">−0.5%</div><p class="card-text">1,931,001 → 1,921,420. The site showed up in search about as often as before.</p></div><div class="card"><div class="label">AI clicks</div><div class="big up">+8.6%</div><p class="card-text">2,153 → 2,338. Visits from links inside Google's AI answers.</p></div><div class="card"><div class="label">AI impressions</div><div class="big up">+7.0%</div><p class="card-text">227,885 → 243,944. Times the site appeared in an AI answer.</p></div></div>
+<div class="hl"><div class="label on-dark">Highlights</div><ul><li><b>Halloween drove the previous period.</b> Oct 17–31 brought 4,384 clicks, against 3,847 in Nov 1–15. Product category pages, where most costumes sit, fell from 1,497 to 862 clicks between the same two halves.</li><li><b>Clicks are recovering.</b> Weekly clicks bottomed at 1,496 in Nov 18 – Nov 24, 2026 and reached 1,838 in the last full week, up 22.9%.</li><li><b>AI answers send more visits.</b> AI clicks rose 8.6% to 2,338. The last two weeks brought 1,292 AI clicks, against 901 in the two weeks before.</li></ul></div>
+<p class="foot">Search clicks and impressions come from Google Search results (Web). AI clicks and impressions come from Google's AI Overviews and AI Mode, as reported in Search Console's Generative AI report. Part of the change may be seasonal: the previous period covered the end of Halloween shopping, and the current one covers Black Friday, Cyber Monday and early holiday shopping.</p>
+</div>
+</section>
+<section class="s-white" id="daily">
+<div class="wrap">
+<div class="eyebrow"><span class="pulse" aria-hidden="true"></span><span>02 / Daily trend</span></div>
+<h2>Clicks dropped after Halloween and climbed back in December</h2>
+<p class="lead">Daily clicks were highest in late October, before Halloween, then eased through November. They picked up again in December as holiday shopping started. The best day in the last 30 days was Dec 6, 2026, with 323 clicks.</p>
+<div class="charts2">
+<div class="panel">
+<div class="panel-head"><div class="label">Clicks per day</div><div class="legend-row"><span class="lg"><i class="sw before"></i>Previous 30 days</span><span class="lg"><i class="sw after"></i>Last 30 days</span></div></div>
+<div class="chart" id="ch-clicks"><div class="tip"></div></div>
+</div>
+<div class="panel">
+<div class="panel-head"><div class="label">Impressions per day</div><div class="legend-row"><span class="lg"><i class="sw before"></i>Previous 30 days</span><span class="lg"><i class="sw after"></i>Last 30 days</span></div></div>
+<div class="chart" id="ch-imps"><div class="tip"></div></div>
+</div>
+</div>
+<p class="foot">An impression is one time the site appeared in Google results. The dashed line marks the start of the last 30 days (Nov 16). The previous period's best day was Oct 18, 2026, with 388 clicks, two weeks before Halloween. Hover or tap a chart to see each day.</p>
+</div>
+</section>
+<section class="s-paper" id="weekly">
+<div class="wrap">
+<div class="eyebrow"><span class="pulse" aria-hidden="true"></span><span>03 / Week over week</span></div>
+<h2>Weekly clicks rose 22.9% from their November low</h2>
+<p class="lead">Clicks per week over the last 8 full weeks. They dipped through November after Halloween, hit a low in the week of Nov 18 – Nov 24, 2026, and have grown in each of the last three weeks.</p>
+<div class="panel">
+<div class="panel-head"><div class="label">Clicks per week</div><div class="legend-row"><span class="lg"><i class="sw before"></i>Earlier weeks</span><span class="lg"><i class="sw after"></i>Weeks in the last 30 days</span></div></div>
+<div class="chart" id="ch-weeks"><div class="tip"></div></div>
+</div>
+<div class="sub-h"><div class="label">Weekly performance</div><span class="pill">Oct 21, 2026 – Dec 15, 2026</span></div>
+<div class="table-wrap"><div class="table-scroll"><table><thead><tr><th>Week</th><th class="r">Clicks</th><th class="r">Clicks WoW</th><th class="r">Impressions</th><th class="r">Impressions WoW</th><th class="r">CTR</th><th class="r">Avg. position</th></tr></thead><tbody><tr><td class="mcell">Oct 21 – Oct 27, 2026</td><td class="num">2,031</td><td class="num"><span class=muted>—</span></td><td class="num">462,178</td><td class="num"><span class=muted>—</span></td><td class="num">0.44%</td><td class="num">10.0</td></tr><tr><td class="mcell">Oct 28 – Nov 3, 2026</td><td class="num">1,901</td><td class="num"><span class="down">−6.4%</span></td><td class="num">472,551</td><td class="num"><span class="up">+2.2%</span></td><td class="num">0.40%</td><td class="num">10.2</td></tr><tr><td class="mcell">Nov 4 – Nov 10, 2026</td><td class="num">1,642</td><td class="num"><span class="down">−13.6%</span></td><td class="num">432,351</td><td class="num"><span class="down">−8.5%</span></td><td class="num">0.38%</td><td class="num">10.9</td></tr><tr><td class="mcell">Nov 11 – Nov 17, 2026</td><td class="num">1,811</td><td class="num"><span class="up">+10.3%</span></td><td class="num">430,792</td><td class="num"><span class="down">−0.4%</span></td><td class="num">0.42%</td><td class="num">11.5</td></tr><tr><td class="mcell">Nov 18 – Nov 24, 2026</td><td class="num">1,496</td><td class="num"><span class="down">−17.4%</span></td><td class="num">404,016</td><td class="num"><span class="down">−6.2%</span></td><td class="num">0.37%</td><td class="num">11.2</td></tr><tr><td class="mcell">Nov 25 – Dec 1, 2026</td><td class="num">1,639</td><td class="num"><span class="up">+9.6%</span></td><td class="num">460,019</td><td class="num"><span class="up">+13.9%</span></td><td class="num">0.36%</td><td class="num">12.0</td></tr><tr><td class="mcell">Dec 2 – Dec 8, 2026</td><td class="num">1,827</td><td class="num"><span class="up">+11.5%</span></td><td class="num">462,340</td><td class="num"><span class="up">+0.5%</span></td><td class="num">0.40%</td><td class="num">11.4</td></tr><tr><td class="mcell">Dec 9 – Dec 15, 2026</td><td class="num">1,838</td><td class="num"><span class="up">+0.6%</span></td><td class="num">469,788</td><td class="num"><span class="up">+1.6%</span></td><td class="num">0.39%</td><td class="num">11.1</td></tr></tbody></table></div></div>
+<p class="foot">WoW (week over week) compares each week with the week before. The first week has no comparison because the week before it falls outside the data in this report. Average position is weighted by impressions.</p>
+</div>
+</section>
+<section class="s-white" id="page-types">
+<div class="wrap">
+<div class="eyebrow"><span class="pulse" aria-hidden="true"></span><span>04 / Traffic by page type</span></div>
+<h2>Blog posts now bring in 52.1% of all clicks</h2>
+<p class="lead">Where search clicks landed in the last 30 days. Blog clicks grew while category and product pages fell, as Halloween costume demand ended. That moved the blog from 42.8% to 52.1% of all clicks.</p>
+<div class="cards c3"><div class="card"><div class="label">Blog</div><div class="big up">52.1%</div><p class="card-text">3,783 clicks, <span class="up">+7.3%</span> vs the previous 30 days (3,524).</p></div><div class="card"><div class="label">Product categories</div><div class="big teal">21.6%</div><p class="card-text">1,571 clicks, <span class="down">−33.4%</span> vs the previous 30 days (2,359).</p></div><div class="card"><div class="label">Products</div><div class="big deep">21.0%</div><p class="card-text">1,528 clicks, <span class="down">−22.1%</span> vs the previous 30 days (1,962).</p></div></div>
+<div class="section-gap"><div class="panel"><div class="legend-row"><span class="lg"><i class="sw blog"></i>Blog <b>3,783</b></span><span class="lg"><i class="sw cat"></i>Product categories <b>1,571</b></span><span class="lg"><i class="sw prod"></i>Products <b>1,528</b></span><span class="lg"><i class="sw other"></i>Home &amp; other <b>383</b></span></div><div class="track" role="img" aria-label="Share of clicks by page type, last 30 days"><div class="seg blog" style="width:52.072%" title="Blog: 52.1%"><span>52.1%</span></div><div class="seg cat" style="width:21.624%" title="Product categories: 21.6%"><span>21.6%</span></div><div class="seg prod" style="width:21.032%" title="Products: 21.0%"><span>21.0%</span></div><div class="seg other narrow" style="width:5.272%" title="Home &amp; other: 5.3%"><span>5.3%</span></div></div></div></div>
+<div class="section-gap"><div class="sub-h"><div class="label">Clicks by page type</div><span class="pill">Previous vs last 30 days</span></div><div class="table-wrap"><div class="table-scroll"><table><thead><tr><th>Page type</th><th class="r">Previous</th><th class="r">Last 30 days</th><th class="r">Change</th><th class="r">Share before</th><th class="r">Share now</th></tr></thead><tbody><tr><td class="mcell"><i class="sw blog" style="margin-right:10px;vertical-align:0"></i>Blog</td><td class="num">3,524</td><td class="num">3,783</td><td class="num"><span class="up">+7.3%</span></td><td class="num">42.8%</td><td class="num">52.1%</td></tr><tr><td class="mcell"><i class="sw cat" style="margin-right:10px;vertical-align:0"></i>Product categories</td><td class="num">2,359</td><td class="num">1,571</td><td class="num"><span class="down">−33.4%</span></td><td class="num">28.7%</td><td class="num">21.6%</td></tr><tr><td class="mcell"><i class="sw prod" style="margin-right:10px;vertical-align:0"></i>Products</td><td class="num">1,962</td><td class="num">1,528</td><td class="num"><span class="down">−22.1%</span></td><td class="num">23.8%</td><td class="num">21.0%</td></tr><tr><td class="mcell"><i class="sw other" style="margin-right:10px;vertical-align:0"></i>Home &amp; other</td><td class="num">386</td><td class="num">383</td><td class="num"><span class="down">−0.8%</span></td><td class="num">4.7%</td><td class="num">5.3%</td></tr><tr><td class="mcell"><b>Whole site</b></td><td class="num">8,231</td><td class="num">7,265</td><td class="num"><span class="down">−11.7%</span></td><td class="num">100%</td><td class="num">100%</td></tr></tbody></table></div></div></div>
+<div class="hl"><div class="label on-dark">Highlights</div><ul><li><b>The blog grew while the rest dipped.</b> Blog clicks rose 7.3%, from 3,524 to 3,783, the only page type to grow.</li><li><b>Category pages fell the most.</b> Clicks dropped 33.4%, from 2,359 to 1,571. Halloween costume categories led the previous period, so most of this drop is likely seasonal.</li><li><b>Products fell too.</b> Product page clicks dropped 22.1%, from 1,962 to 1,528, even though their impressions rose 6.4%.</li><li><b>Home &amp; other held steady.</b> The homepage, help pages and landing pages brought 383 clicks, against 386 before.</li></ul></div>
+<p class="foot">Each page type comes from a Search Console page filter that matches the start of the URL path: /blog/a.cfm/ for blog posts, /l.cfm/ for product categories (brand and filtered pages included) and /p.cfm/ for products. Home &amp; other is the site total minus those three. Shares are based on clicks.</p>
+</div>
+</section>
+<section class="s-paper" id="queries">
+<div class="wrap">
+<div class="eyebrow"><span class="pulse" aria-hidden="true"></span><span>05 / Search queries</span></div>
+<h2>Non-branded searches bring in 97.7% of clicks</h2>
+<p class="lead">Branded searches are people looking for Baxter Boo by name. Non-branded searches are everything else: products, costumes and pet-care questions. Almost all of the site's clicks come from non-branded search, and those clicks fell 11.5% as Halloween searches ended.</p>
+<div class="cards"><div class="card"><div class="label">Non-branded clicks</div><div class="big down">−11.5%</div><p class="card-text">8,021 → 7,096. Searches for products and questions, not the brand name.</p></div><div class="card"><div class="label">Branded clicks</div><div class="big down">−19.5%</div><p class="card-text">210 → 169. Fewer people searched for Baxter Boo by name.</p></div><div class="card"><div class="label">Non-branded share</div><div class="big ink">97.7%</div><p class="card-text">Of all clicks in the last 30 days, against 97.4% before.</p></div><div class="card"><div class="label">New queries</div><div class="big ink">801</div><p class="card-text">Non-branded searches in the top 1,000 that weren't there before, worth 800 clicks.</p></div></div>
+<div class="qcols"><div class="panel"><div class="panel-head"><div class="label">Top branded queries</div><span class="pill">Last 30 days</span></div><ul class="qlist"><li><span>baxterboo</span><b>96</b></li><li><span>baxter boo</span><b>33</b></li><li><span>baxterboo.com</span><b>11</b></li><li><span>baxterboo login</span><b>7</b></li><li><span>baxter and boo</span><b>6</b></li><li><span>baxter boo dog clothes</span><b>5</b></li><li><span>baxterboo coupon</span><b>2</b></li><li><span>baxter boo reviews</span><b>2</b></li><li><span>baxterboo dog clothes</span><b>2</b></li><li><span>baxterboo discount code</span><b>1</b></li></ul></div><div class="panel"><div class="panel-head"><div class="label">Top non-branded queries</div><span class="pill">Last 30 days</span></div><ul class="qlist"><li><span>costume halloween chien</span><b>16</b></li><li><span>dog snowsuit</span><b>14</b></li><li><span>dog christmas outfit</span><b>13</b></li><li><span>best dry dog food for large dogs</span><b>12</b></li><li><span>product</span><b>12</b></li><li><span>costume pour chien</span><b>12</b></li><li><span>christmas dog costumes</span><b>11</b></li><li><span>fido fleece</span><b>11</b></li><li><span>dog hoodie</span><b>10</b></li><li><span>dog halloween costumes</span><b>10</b></li></ul></div></div>
+<div class="hl"><div class="label on-dark">Highlights</div><ul><li><b>Halloween searches dropped out.</b> In the previous period the top searches were “dog halloween costumes” (81 clicks), “dog costumes” (40) and “scorpion dog costume” (28).</li><li><b>Winter and holiday searches took over.</b> Top searches now include “dog snowsuit” (14 clicks), “dog christmas outfit” (13) and “christmas dog costumes” (11).</li><li><b>Brand clicks are small and fell.</b> Branded clicks dropped 19.5%, from 210 to 169, and branded impressions fell 17.0%.</li><li><b>Clicks are spread across many searches.</b> 801 of the top 1,000 non-branded searches were new this period, such as “natural probiotics for dogs” and “grunting dog toys”. Most bring one or two clicks each.</li></ul></div>
+<p class="foot">Branded means queries matching Baxter Boo and its variants (baxterboo, baxter boo, baxterboo.com, baxter and boo, bacterboo and similar typos), using the regex \b(baxter|bacter|baxer|baxtor)[ -]?(and )?boo. Branded clicks come from a Search Console query filter; non-branded is the site total minus branded. New queries compare the top 1,000 non-branded queries in each period, so they are a guide, not a full count.</p>
+</div>
+</section>
+<section class="s-white" id="ai">
+<div class="wrap">
+<div class="eyebrow"><span class="pulse" aria-hidden="true"></span><span>06 / Generative AI · Whole site</span></div>
+<h2>AI clicks grew 8.6% in the last 30 days</h2>
+<p class="lead">The site is getting more visits from Google's AI answers, even while regular search clicks dipped. AI clicks picked up most in December: the last two weeks brought 1,292, against 901 in the two weeks before.</p>
+<div class="cards c2"><div class="card"><div class="label">AI clicks</div><div class="big up">+8.6%</div><p class="card-text">2,153 → 2,338. Visits from links inside Google's AI answers.</p></div><div class="card"><div class="label">AI impressions</div><div class="big up">+7.0%</div><p class="card-text">227,885 → 243,944. Times the site appeared in an AI answer.</p></div></div>
+<div class="charts2 section-gap">
+<div class="panel">
+<div class="panel-head"><div class="label">AI clicks per day</div><div class="legend-row"><span class="lg"><i class="sw before"></i>Previous 30 days</span><span class="lg"><i class="sw after"></i>Last 30 days</span></div></div>
+<div class="chart" id="ch-ai-clicks"><div class="tip"></div></div>
+</div>
+<div class="panel">
+<div class="panel-head"><div class="label">AI impressions per day</div><div class="legend-row"><span class="lg"><i class="sw before"></i>Previous 30 days</span><span class="lg"><i class="sw after"></i>Last 30 days</span></div></div>
+<div class="chart" id="ch-ai-imps"><div class="tip"></div></div>
+</div>
+</div>
+<div class="sub-h"><div class="label">Week over week</div><span class="pill">Oct 21, 2026 – Dec 15, 2026</span></div>
+<div class="table-wrap"><div class="table-scroll"><table>
+<thead><tr><th>Week</th><th class="r">AI clicks</th><th class="r">Clicks WoW</th><th class="r">AI impressions</th><th class="r">Impressions WoW</th></tr></thead>
+<tbody><tr><td class="mcell">Oct 21 – Oct 27, 2026</td><td class="num">489</td><td class="num"><span class=muted>—</span></td><td class="num">49,272</td><td class="num"><span class=muted>—</span></td></tr><tr><td class="mcell">Oct 28 – Nov 3, 2026</td><td class="num">513</td><td class="num"><span class="up">+4.9%</span></td><td class="num">54,341</td><td class="num"><span class="up">+10.3%</span></td></tr><tr><td class="mcell">Nov 4 – Nov 10, 2026</td><td class="num">468</td><td class="num"><span class="down">−8.8%</span></td><td class="num">52,365</td><td class="num"><span class="down">−3.6%</span></td></tr><tr><td class="mcell">Nov 11 – Nov 17, 2026</td><td class="num">523</td><td class="num"><span class="up">+11.8%</span></td><td class="num">55,918</td><td class="num"><span class="up">+6.8%</span></td></tr><tr><td class="mcell">Nov 18 – Nov 24, 2026</td><td class="num">450</td><td class="num"><span class="down">−14.0%</span></td><td class="num">53,610</td><td class="num"><span class="down">−4.1%</span></td></tr><tr><td class="mcell">Nov 25 – Dec 1, 2026</td><td class="num">451</td><td class="num"><span class="up">+0.2%</span></td><td class="num">52,554</td><td class="num"><span class="down">−2.0%</span></td></tr><tr><td class="mcell">Dec 2 – Dec 8, 2026</td><td class="num">660</td><td class="num"><span class="up">+46.3%</span></td><td class="num">60,870</td><td class="num"><span class="up">+15.8%</span></td></tr><tr><td class="mcell">Dec 9 – Dec 15, 2026</td><td class="num">632</td><td class="num"><span class="down">−4.2%</span></td><td class="num">60,812</td><td class="num"><span class="down">−0.1%</span></td></tr></tbody>
+</table></div></div>
+<p class="foot">These are clicks and impressions from Google's AI Overviews and AI Mode, from Search Console's Generative AI report. Data covers both 30-day periods in full. WoW compares each week with the week before.</p>
+</div>
+</section>
+<section class="s-paper" id="ai-pages">
+<div class="wrap">
+<div class="eyebrow"><span class="pulse" aria-hidden="true"></span><span>07 / Generative AI · By page type</span></div>
+<h2>Blog posts earn 67.7% of AI clicks</h2>
+<p class="lead">Which pages people click on from Google's AI answers. Pet-care articles on the blog bring in about two thirds of AI visits, and that share grew from 57.4% in the previous 30 days.</p>
+<div class="cards c3"><div class="card"><div class="label">Blog</div><div class="big up">67.7%</div><p class="card-text">1,583 AI clicks and 180,798 AI impressions. 288 of 826 pages earned an AI click.</p></div><div class="card"><div class="label">Product categories</div><div class="big teal">12.3%</div><p class="card-text">287 AI clicks and 15,792 AI impressions. 126 pages earned an AI click.</p></div><div class="card"><div class="label">Products</div><div class="big deep">15.8%</div><p class="card-text">369 AI clicks and 48,786 AI impressions. 325 pages earned an AI click.</p></div></div>
+<div class="section-gap"><div class="panel"><div class="legend-row"><span class="lg"><i class="sw blog"></i>Blog <b>1,583</b></span><span class="lg"><i class="sw cat"></i>Product categories <b>287</b></span><span class="lg"><i class="sw prod"></i>Products <b>369</b></span><span class="lg"><i class="sw other"></i>Home &amp; other <b>99</b></span></div><div class="track" role="img" aria-label="Share of AI clicks by page type, last 30 days"><div class="seg blog" style="width:67.707%" title="Blog: 67.7%"><span>67.7%</span></div><div class="seg cat" style="width:12.275%" title="Product categories: 12.3%"><span>12.3%</span></div><div class="seg prod" style="width:15.783%" title="Products: 15.8%"><span>15.8%</span></div><div class="seg other narrow" style="width:4.234%" title="Home &amp; other: 4.2%"><span>4.2%</span></div></div></div></div>
+<div class="section-gap"><div class="sub-h"><div class="label">AI clicks by page type</div><span class="pill">Nov 16, 2026 – Dec 15, 2026</span></div><div class="table-wrap"><div class="table-scroll"><table><thead><tr><th>Page type</th><th class="r">AI clicks</th><th class="r">Share</th><th class="r">vs previous</th><th class="r">AI impressions</th><th class="r">Pages with AI clicks</th></tr></thead><tbody><tr><td class="mcell"><i class="sw blog" style="margin-right:10px;vertical-align:0"></i>Blog</td><td class="num">1,583</td><td class="num">67.7%</td><td class="num"><span class="up">+28.1%</span></td><td class="num">180,798</td><td class="num">288</td></tr><tr><td class="mcell"><i class="sw cat" style="margin-right:10px;vertical-align:0"></i>Product categories</td><td class="num">287</td><td class="num">12.3%</td><td class="num"><span class="up">+10.4%</span></td><td class="num">15,792</td><td class="num">126</td></tr><tr><td class="mcell"><i class="sw prod" style="margin-right:10px;vertical-align:0"></i>Products</td><td class="num">369</td><td class="num">15.8%</td><td class="num"><span class="down">−35.5%</span></td><td class="num">48,786</td><td class="num">325</td></tr><tr><td class="mcell"><i class="sw other" style="margin-right:10px;vertical-align:0"></i>Home &amp; other</td><td class="num">99</td><td class="num">4.2%</td><td class="num"><span class="up">+16.5%</span></td><td class="num"><span class="muted">—</span></td><td class="num"><span class="muted">—</span></td></tr><tr><td class="mcell"><b>Whole site</b></td><td class="num">2,338</td><td class="num">100%</td><td class="num"><span class="up">+8.6%</span></td><td class="num">243,944</td><td class="num"><span class="muted">—</span></td></tr></tbody></table></div></div></div>
+<div class="hl"><div class="label on-dark">Highlights</div><ul><li><b>The blog drives AI growth.</b> Blog AI clicks rose 28.1%, from 1,236 to 1,583.</li><li><b>One article leads.</b> “Can you put broth on dry dog food?” earned 46 AI clicks, the most of any blog post.</li><li><b>Product pages lost AI clicks.</b> They fell 35.5%, from 572 to 369, even though their AI impressions rose 17.2%.</li><li><b>Category pages edged up.</b> AI clicks rose 10.4% to 287. /l.cfm/dog-clothes/ led with 32 AI clicks.</li></ul></div>
+<p class="foot">Shares are based on AI clicks. AI clicks and impressions per page type come from page filters in the Generative AI report. Page counts come from its Pages tab for Nov 16, 2026 – Dec 15, 2026; the table shows up to 1,000 pages, and category and product pages both reached that limit, so their totals are not shown.</p>
+</div>
+</section>
+<section class="closing s-dark" id="takeaway">
+<div class="wrap">
+<div class="eyebrow on-dark"><span class="pulse" aria-hidden="true"></span><span>08 / Takeaway</span></div>
+<p class="take">Halloween faded, but the <em>blog and AI answers</em> kept growing.</p>
+<p class="recap">Search clicks fell 11.7% as costume demand ended, while impressions held steady. Blog clicks rose 7.3% and now bring in more than half of all visits, AI clicks rose 8.6%, and weekly clicks have climbed 22.9% from their November low. Product and category pages are the ones to watch as holiday shopping peaks.</p>
+<div class="kpis">
+<span class="kpi"><b class="down">−11.7%</b>search clicks</span>
+<span class="kpi"><b>+7.3%</b>blog clicks</span>
+<span class="kpi"><b>+8.6%</b>AI clicks</span>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="footer-row">
+<div>
+<div class="footer-brand"><svg role="img" aria-label="FlyRank" viewBox="0 0 100 33" width="67" height="22" style="display:block;color:#fff"><g fill="currentColor"><path d="M0,8.6h12.7v2.3H2.8v6.1h7.4v2.2H2.8v8.4H0V8.6Z"></path><path d="M13.9,7.5h2.8v20.1h-2.8V7.5Z"></path><path d="M18.8,32.7v-2.1c.5.2,1.1.3,1.8.3s1.2-.2,1.5-.5c.4-.3.7-.8,1-1.5l.6-1.5-4.4-9.9c1.7,0,3.3,1,4,2.6l1.9,4.6,3-7.4c.6-1.6,2.2-2.6,3.9-2.6l-6,14.5c-.6,1.4-1.2,2.4-2,3-.8.6-1.8.9-3,.9s-1.8,0-2.5-.3h0Z"></path><path d="M34,8.6h7.8c2.1,0,3.6.5,4.8,1.5,1.1,1,1.7,2.4,1.7,4.3s-.4,2.6-1.1,3.5c-.8,1-1.8,1.6-3.2,2l4.3,7.7h-2.9l-4.1-7.5h-4.2v7.5h-2.8V8.6ZM41.3,17.8c1.2,0,2.2-.3,2.9-.9.7-.6,1.1-1.4,1.1-2.5s-.4-2.1-1.1-2.6c-.7-.5-1.7-.8-3-.8h-4.5v6.8h4.5,0Z"></path><path d="M50.6,26.8c-1-.8-1.4-1.9-1.4-3.3s.5-2.6,1.4-3.4c.9-.8,2.3-1.2,4-1.2s3.4.4,4.6,1.1v-.7c0-1-.3-1.8-1-2.3-.6-.5-1.6-.7-3-.7s-1.6,0-2.4.2c-.8.2-1.4.4-2.1.6v-2.2c.6-.3,1.3-.5,2.2-.6.9-.2,1.7-.2,2.6-.2,2.2,0,3.8.5,4.9,1.4,1.1,1,1.6,2.3,1.6,4v8.1h-2.6v-1.5c-.6.6-1.2,1.1-2,1.4-.8.3-1.7.5-2.9.5-1.6,0-2.9-.4-3.9-1.2h0ZM57.6,25.4c.7-.3,1.3-.8,1.6-1.4v-1.8c-1.2-.8-2.5-1.1-4-1.1s-1.9.2-2.4.6c-.5.4-.8,1-.8,1.9,0,1.6,1.1,2.4,3.2,2.4s1.7-.2,2.4-.5h0Z"></path><path d="M63.9,14.6h2.7v1.9c.6-.8,1.4-1.4,2.3-1.7.9-.4,1.9-.6,2.9-.6,1.8,0,3.1.5,3.9,1.4.9.9,1.3,2.2,1.3,3.7v8.4h-2.8v-8.1c0-2.1-1-3.2-3.1-3.2s-1.7.2-2.5.6c-.8.4-1.4,1-2,1.9v8.8h-2.8v-13.1h0Z"></path><path d="M78.9,7.5h2.8v20.1h-2.8V7.5ZM81.7,21l6.1-6.4h3.4l-6.1,6.4,6.8,6.6h-3.4l-6.7-6.6h0Z"></path><path d="M90.8.6h1.5l3.3,8.4h-1.5l-.8-1.9h-3.6l-.8,1.9h-1.6l3.4-8.4ZM92.9,5.8l-1.4-3.6-1.4,3.6h2.7ZM96.9.6h1.5v8.4h-1.5V.6Z"></path></g></svg><span class="footer-name"><span>×</span>Baxter Boo</span></div>
+<p>Ready to walk through the plan or see how other brands executed on theirs? Two ways to keep the conversation going.</p>
+</div>
+<div class="footer-ctas">
+<a class="cta-primary" href="https://calendly.com/flyrank/30min?utm_source=report" target="_blank" rel="noreferrer">Book time →</a>
+<a class="cta-ghost" href="https://flyrank.ai/results" target="_blank" rel="noreferrer">See live client results ↗</a>
+</div>
+</div>
+<div class="footer-meta">
+<span class="upper">Powered by FlyRank · Search &amp; AI-Visibility</span>
+<span>© 2026 FlyRank. A 10x.ai Portfolio Company · All Rights Reserved.</span>
+</div>
+</footer>
+<script>
+const DATA = {"site_c": {"prev": [["2026-10-17", 339], ["2026-10-18", 388], ["2026-10-19", 294], ["2026-10-20", 290], ["2026-10-21", 291], ["2026-10-22", 310], ["2026-10-23", 286], ["2026-10-24", 284], ["2026-10-25", 294], ["2026-10-26", 300], ["2026-10-27", 266], ["2026-10-28", 262], ["2026-10-29", 237], ["2026-10-30", 271], ["2026-10-31", 272], ["2026-11-01", 317], ["2026-11-02", 236], ["2026-11-03", 306], ["2026-11-04", 245], ["2026-11-05", 252], ["2026-11-06", 233], ["2026-11-07", 208], ["2026-11-08", 267], ["2026-11-09", 222], ["2026-11-10", 215], ["2026-11-11", 249], ["2026-11-12", 267], ["2026-11-13", 234], ["2026-11-14", 303], ["2026-11-15", 293]], "cur": [["2026-11-16", 231], ["2026-11-17", 234], ["2026-11-18", 215], ["2026-11-19", 205], ["2026-11-20", 219], ["2026-11-21", 205], ["2026-11-22", 248], ["2026-11-23", 181], ["2026-11-24", 223], ["2026-11-25", 212], ["2026-11-26", 186], ["2026-11-27", 228], ["2026-11-28", 279], ["2026-11-29", 249], ["2026-11-30", 255], ["2026-12-01", 230], ["2026-12-02", 245], ["2026-12-03", 237], ["2026-12-04", 216], ["2026-12-05", 240], ["2026-12-06", 323], ["2026-12-07", 282], ["2026-12-08", 284], ["2026-12-09", 293], ["2026-12-10", 257], ["2026-12-11", 279], ["2026-12-12", 247], ["2026-12-13", 289], ["2026-12-14", 238], ["2026-12-15", 235]]}, "site_i": {"prev": [["2026-10-17", 62155], ["2026-10-18", 70059], ["2026-10-19", 62482], ["2026-10-20", 63690], ["2026-10-21", 61873], ["2026-10-22", 62710], ["2026-10-23", 63173], ["2026-10-24", 68514], ["2026-10-25", 70195], ["2026-10-26", 70247], ["2026-10-27", 65466], ["2026-10-28", 68490], ["2026-10-29", 77473], ["2026-10-30", 70462], ["2026-10-31", 70231], ["2026-11-01", 70252], ["2026-11-02", 57831], ["2026-11-03", 57812], ["2026-11-04", 58769], ["2026-11-05", 56473], ["2026-11-06", 60580], ["2026-11-07", 63567], ["2026-11-08", 69035], ["2026-11-09", 64739], ["2026-11-10", 59188], ["2026-11-11", 60630], ["2026-11-12", 60500], ["2026-11-13", 58795], ["2026-11-14", 58688], ["2026-11-15", 66922]], "cur": [["2026-11-16", 64004], ["2026-11-17", 61253], ["2026-11-18", 55379], ["2026-11-19", 54111], ["2026-11-20", 53230], ["2026-11-21", 55961], ["2026-11-22", 62545], ["2026-11-23", 61502], ["2026-11-24", 61288], ["2026-11-25", 58855], ["2026-11-26", 56595], ["2026-11-27", 65435], ["2026-11-28", 67044], ["2026-11-29", 72794], ["2026-11-30", 69007], ["2026-12-01", 70289], ["2026-12-02", 63978], ["2026-12-03", 58952], ["2026-12-04", 57723], ["2026-12-05", 68402], ["2026-12-06", 75217], ["2026-12-07", 69062], ["2026-12-08", 69006], ["2026-12-09", 69620], ["2026-12-10", 66342], ["2026-12-11", 66420], ["2026-12-12", 72891], ["2026-12-13", 71968], ["2026-12-14", 62590], ["2026-12-15", 59957]]}, "ai_c": {"prev": [["2026-10-17", 73], ["2026-10-18", 89], ["2026-10-19", 77], ["2026-10-20", 66], ["2026-10-21", 81], ["2026-10-22", 69], ["2026-10-23", 72], ["2026-10-24", 61], ["2026-10-25", 71], ["2026-10-26", 75], ["2026-10-27", 60], ["2026-10-28", 67], ["2026-10-29", 65], ["2026-10-30", 75], ["2026-10-31", 78], ["2026-11-01", 69], ["2026-11-02", 80], ["2026-11-03", 79], ["2026-11-04", 89], ["2026-11-05", 73], ["2026-11-06", 60], ["2026-11-07", 66], ["2026-11-08", 77], ["2026-11-09", 47], ["2026-11-10", 56], ["2026-11-11", 81], ["2026-11-12", 72], ["2026-11-13", 58], ["2026-11-14", 76], ["2026-11-15", 91]], "cur": [["2026-11-16", 77], ["2026-11-17", 68], ["2026-11-18", 58], ["2026-11-19", 71], ["2026-11-20", 59], ["2026-11-21", 69], ["2026-11-22", 83], ["2026-11-23", 43], ["2026-11-24", 67], ["2026-11-25", 51], ["2026-11-26", 50], ["2026-11-27", 58], ["2026-11-28", 72], ["2026-11-29", 78], ["2026-11-30", 74], ["2026-12-01", 68], ["2026-12-02", 84], ["2026-12-03", 75], ["2026-12-04", 90], ["2026-12-05", 79], ["2026-12-06", 105], ["2026-12-07", 97], ["2026-12-08", 130], ["2026-12-09", 98], ["2026-12-10", 91], ["2026-12-11", 88], ["2026-12-12", 82], ["2026-12-13", 104], ["2026-12-14", 76], ["2026-12-15", 93]]}, "ai_i": {"prev": [["2026-10-17", 7826], ["2026-10-18", 7996], ["2026-10-19", 8312], ["2026-10-20", 7953], ["2026-10-21", 7214], ["2026-10-22", 6979], ["2026-10-23", 6567], ["2026-10-24", 6123], ["2026-10-25", 6665], ["2026-10-26", 7675], ["2026-10-27", 8049], ["2026-10-28", 7873], ["2026-10-29", 7917], ["2026-10-30", 8252], ["2026-10-31", 7178], ["2026-11-01", 7736], ["2026-11-02", 7608], ["2026-11-03", 7777], ["2026-11-04", 7576], ["2026-11-05", 7671], ["2026-11-06", 7904], ["2026-11-07", 7667], ["2026-11-08", 8008], ["2026-11-09", 7443], ["2026-11-10", 6096], ["2026-11-11", 7711], ["2026-11-12", 8399], ["2026-11-13", 8212], ["2026-11-14", 7213], ["2026-11-15", 8285]], "cur": [["2026-11-16", 8148], ["2026-11-17", 7950], ["2026-11-18", 7786], ["2026-11-19", 7740], ["2026-11-20", 7477], ["2026-11-21", 7671], ["2026-11-22", 7472], ["2026-11-23", 8243], ["2026-11-24", 7221], ["2026-11-25", 6426], ["2026-11-26", 6225], ["2026-11-27", 7278], ["2026-11-28", 7485], ["2026-11-29", 7988], ["2026-11-30", 8292], ["2026-12-01", 8860], ["2026-12-02", 8932], ["2026-12-03", 7837], ["2026-12-04", 7492], ["2026-12-05", 8138], ["2026-12-06", 9299], ["2026-12-07", 9388], ["2026-12-08", 9784], ["2026-12-09", 9016], ["2026-12-10", 9197], ["2026-12-11", 9172], ["2026-12-12", 8236], ["2026-12-13", 8283], ["2026-12-14", 8906], ["2026-12-15", 8002]]}, "weeks": [{"label": "Oct 21", "full": "Oct 21 \u2013 Oct 27, 2026", "v": 2031, "cur": false}, {"label": "Oct 28", "full": "Oct 28 \u2013 Nov 3, 2026", "v": 1901, "cur": false}, {"label": "Nov 4", "full": "Nov 4 \u2013 Nov 10, 2026", "v": 1642, "cur": false}, {"label": "Nov 11", "full": "Nov 11 \u2013 Nov 17, 2026", "v": 1811, "cur": false}, {"label": "Nov 18", "full": "Nov 18 \u2013 Nov 24, 2026", "v": 1496, "cur": true}, {"label": "Nov 25", "full": "Nov 25 \u2013 Dec 1, 2026", "v": 1639, "cur": true}, {"label": "Dec 2", "full": "Dec 2 \u2013 Dec 8, 2026", "v": 1827, "cur": true}, {"label": "Dec 9", "full": "Dec 9 \u2013 Dec 15, 2026", "v": 1838, "cur": true}]};
+const C = {mint:'#31C97A', teal:'#2A8C8A', ink:'#051F21', gray:'rgba(5,31,33,.28)', grid:'rgba(5,31,33,.06)', axis:'rgba(5,31,33,.14)'};
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const NS = 'http://www.w3.org/2000/svg';
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const short = n => n >= 1e6 ? (n/1e6).toFixed(n%1e6?1:0)+'M' : n >= 1e3 ? (n/1e3).toFixed(n%1e3?1:0).replace('.0','')+'K' : String(n);
+const dnum = s => Date.UTC(+s.slice(0,4), +s.slice(5,7)-1, +s.slice(8,10)) / 864e5;
+const dlabel = (s, y) => MON[+s.slice(5,7)-1] + ' ' + (+s.slice(8,10)) + (y ? ', ' + s.slice(0,4) : '');
+
+function niceMax(v){
+const p = Math.pow(10, Math.floor(Math.log10(v)) - 1);
+let best = null;
+[1,2,2.5,5,10,20,25,50].forEach(k => { const step = k*p, n = Math.ceil(v/step); if (n >= 3 && n <= 6 && (!best || step*n < best.max)) best = {max: step*n, step}; });
+return best;
+}
+function el(tag, attrs, parent){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function tipEl(host){ let t = host.querySelector('.tip'); if (!t){ t = document.createElement('div'); t.className = 'tip'; host.appendChild(t);} return t; }
+function placeTip(host, tip, x, y){
+const w = tip.offsetWidth, h = tip.offsetHeight, W = host.clientWidth;
+let left = x + 14; if (left + w > W) left = x - w - 14; if (left < 0) left = Math.max(0, Math.min(W - w, x - w/2));
+let top = y - h - 12; if (top < 0) top = y + 14;
+tip.style.left = left + 'px'; tip.style.top = top + 'px'; tip.style.opacity = 1;
+}
+
+/* line chart: series = [{pts:[[date,val]], color}] */
+function lineChart(host, series, o){
+const draw = () => {
+host.querySelectorAll('svg').forEach(s => s.remove());
+const W = host.clientWidth, H = o.height || 260;
+const m = {t: 34, r: 12, b: 28, l: 44};
+const all = series.flatMap(s => s.pts);
+const x0 = dnum(all[0][0]), x1 = dnum(all[all.length-1][0]);
+const vmax = Math.max(...all.map(p => p[1]));
+const {max, step} = niceMax(vmax * 1.04);
+const X = d => m.l + (dnum(d) - x0) / (x1 - x0) * (W - m.l - m.r);
+const Y = v => m.t + (1 - v / max) * (H - m.t - m.b);
+const svg = el('svg', {width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': o.aria}, null);
+host.insertBefore(svg, host.firstChild);
+for (let v = 0; v <= max + 1e-9; v += step){
+el('line', {x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: v === 0 ? C.axis : C.grid}, svg);
+el('text', {x: m.l - 8, y: Y(v) + 4, 'text-anchor': 'end'}, svg).textContent = short(v);
+}
+// month ticks
+const months = []; let prevKey = '';
+all.forEach(p => { const k = p[0].slice(0,7); if (k !== prevKey && p[0].slice(8) === '01'){ months.push(p[0]); } prevKey = k; });
+const every = months.length <= 5 ? 1 : W < 380 ? 3 : W < 560 ? 2 : 1;
+months.forEach((d, i) => {
+if (i % every) return;
+const lbl = MON[+d.slice(5,7)-1] + (d.slice(5,7) === '01' ? " ’" + d.slice(2,4) : '');
+el('text', {x: X(d), y: H - 8, 'text-anchor': 'middle'}, svg).textContent = lbl;
+});
+// baseline
+if (o.baseline){
+const bx = X(o.baseline);
+el('line', {x1: bx, x2: bx, y1: m.t - 6, y2: H - m.b, stroke: C.ink, 'stroke-opacity': .5, 'stroke-dasharray': '4 4'}, svg);
+const txt = o.markerText || 'Baseline', tw = txt.length * 6.1 + 18;
+let lx = bx - tw/2; lx = Math.max(m.l, Math.min(W - m.r - tw, lx));
+el('rect', {x: lx, y: 2, width: tw, height: 20, rx: 10, fill: C.ink}, svg);
+const t = el('text', {x: lx + tw/2, y: 16, 'text-anchor': 'middle'}, svg); t.textContent = txt; t.style.fill = '#fff'; t.style.fontSize = '10.5px';
+}
+series.forEach(s => {
+const d = (s.lead ? [s.lead, ...s.pts] : s.pts).map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('');
+el('path', {d, fill: 'none', stroke: s.color, 'stroke-width': s.width || 1.75, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}, svg);
+});
+// value label
+if (o.label){
+const [ld, lv] = o.label, lx = X(ld), ly = Y(lv);
+el('circle', {cx: lx, cy: ly, r: 4, fill: C.mint, stroke: '#fff', 'stroke-width': 2}, svg);
+const nearRight = lx > W - 90;
+const t = el('text', {x: nearRight ? lx - 8 : lx, y: ly - 10, 'text-anchor': nearRight ? 'end' : 'middle', class: 'vlabel'}, svg);
+t.textContent = fmt(lv);
+}
+// hover
+const hl = el('line', {y1: m.t, y2: H - m.b, stroke: C.ink, 'stroke-opacity': 0, 'stroke-width': 1}, svg);
+const dot = el('circle', {r: 4, fill: C.ink, stroke: '#fff', 'stroke-width': 2, opacity: 0}, svg);
+const tip = tipEl(host);
+const move = ev => {
+const r = svg.getBoundingClientRect(), px = ev.clientX - r.left;
+if (px < m.l - 4 || px > W - m.r + 4){ leave(); return; }
+let best = null, bd = 1e9, bs = null;
+series.forEach(s => s.pts.forEach(p => { const dd = Math.abs(X(p[0]) - px); if (dd < bd){ bd = dd; best = p; bs = s; } }));
+const cx = X(best[0]), cy = Y(best[1]);
+hl.setAttribute('x1', cx); hl.setAttribute('x2', cx); hl.setAttribute('stroke-opacity', .25);
+dot.setAttribute('cx', cx); dot.setAttribute('cy', cy); dot.setAttribute('fill', bs.color === C.gray ? C.ink : bs.color); dot.setAttribute('opacity', 1);
+tip.innerHTML = `<div class="t-date">${dlabel(best[0], true)}${bs.name ? ' · ' + bs.name : ''}</div><div class="t-val">${fmt(best[1])} ${o.unit}</div>`;
+placeTip(host, tip, cx, cy);
+};
+const leave = () => { tip.style.opacity = 0; hl.setAttribute('stroke-opacity', 0); dot.setAttribute('opacity', 0); };
+svg.addEventListener('pointermove', move); svg.addEventListener('pointerdown', move); svg.addEventListener('pointerleave', leave);
+};
+draw(); return draw;
+}
+
+
+function barChart(host, bars){
+const draw = () => {
+host.querySelectorAll('svg').forEach(s => s.remove());
+const W = host.clientWidth, H = 280, m = {t: 34, r: 8, b: 30, l: 44};
+const {max, step} = niceMax(Math.max(...bars.map(b => b.v)) * 1.08);
+const n = bars.length, slot = (W - m.l - m.r) / n, bw = Math.min(56, slot * 0.62);
+const Y = v => m.t + (1 - v / max) * (H - m.t - m.b);
+const svg = el('svg', {width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Clicks per week'}, null);
+host.insertBefore(svg, host.firstChild);
+for (let v = 0; v <= max + 1e-9; v += step){
+el('line', {x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: v === 0 ? C.axis : C.grid}, svg);
+el('text', {x: m.l - 8, y: Y(v) + 4, 'text-anchor': 'end'}, svg).textContent = short(v);
+}
+const every = slot < 44 ? 2 : 1;
+const tip = tipEl(host);
+bars.forEach((b, i) => {
+const cx = m.l + slot * i + slot / 2, y = Y(b.v), yb = Y(0), x0 = cx - bw/2, rr = Math.min(6, bw/4, yb - y);
+el('path', {d: `M${x0} ${yb}V${y+rr}Q${x0} ${y} ${x0+rr} ${y}H${x0+bw-rr}Q${x0+bw} ${y} ${x0+bw} ${y+rr}V${yb}Z`, fill: b.cur ? C.mint : C.gray}, svg);
+if (slot >= 52) el('text', {x: cx, y: y - 8, 'text-anchor': 'middle', class: 'vlabel'}, svg).textContent = fmt(b.v);
+if (i % every === (n - 1) % every) el('text', {x: cx, y: H - 10, 'text-anchor': 'middle'}, svg).textContent = b.label;
+const hit = el('rect', {x: m.l + slot * i, y: m.t, width: slot, height: H - m.t - m.b, fill: 'transparent'}, svg);
+const show = () => { tip.innerHTML = `<div class="t-date">${b.full}</div><div class="t-val">${fmt(b.v)} clicks</div>`; placeTip(host, tip, cx, y); };
+hit.addEventListener('pointerenter', show); hit.addEventListener('pointerdown', show); hit.addEventListener('pointerleave', () => tip.style.opacity = 0);
+});
+};
+draw(); return draw;
+}
+const MARK = '2026-11-16';
+function pair(key, unit, aria){
+const d = DATA[key];
+const last = d.cur[d.cur.length - 1];
+return [[{pts: d.prev, color: C.gray, name: 'Previous'}, {pts: d.cur, lead: d.prev[d.prev.length - 1], color: C.mint, width: 2, name: 'Last 30 days'}], {unit, aria, baseline: MARK, markerText: 'Last 30 days', label: last}];
+}
+const redraws = [];
+[['ch-clicks','site_c','clicks','Clicks per day'],['ch-imps','site_i','impressions','Impressions per day'],['ch-ai-clicks','ai_c','AI clicks','AI clicks per day'],['ch-ai-imps','ai_i','AI impressions','AI impressions per day']].forEach(([id,k,u,a]) => {
+const [s, o] = pair(k, u, a); redraws.push(lineChart(document.getElementById(id), s, o));
+});
+redraws.push(barChart(document.getElementById('ch-weeks'), DATA.weeks));
+let rt; let lastW = window.innerWidth;
+window.addEventListener('resize', () => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; clearTimeout(rt); rt = setTimeout(() => redraws.forEach(f => f()), 120); });
+const prog = document.getElementById('prog');
+const onScroll = () => { const h = document.documentElement; const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight); prog.style.width = (p * 100) + '%'; };
+window.addEventListener('scroll', onScroll, {passive: true}); onScroll();
+</script>
+</body>
+</html>
