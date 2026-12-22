@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helimeds traffic drop report</title>
+<meta name="claude:search" content="An SEO report on a telehealth website's organic traffic drop after Google's November and December 2026 core updates. It shows how the blog carries almost all search traffic, how every topic and page type fell on the same dates, which pages were hit most, and the recommended next steps. Single-column report with a dark green header, numbered sections, tables and a stacked area chart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:#f6f9f8;color:#051f21;font:15px/1.7 Geist,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+code{font:12.6px/1.7 "JetBrains Mono",ui-monospace,monospace;color:#3a4f50;background:#edf2f0;border:.8px solid #dfe6e4;padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.top{position:fixed;top:0;left:0;right:0;z-index:5;background:#051f21;color:#fff}
+.top-in{max-width:792px;margin:0 auto;padding:0 16px;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:20px;font-weight:700;letter-spacing:-.8px;text-decoration:none}
+.nav{display:flex;gap:2px;overflow-x:auto}
+.nav a{flex:0 0 auto;color:#c4d2cd;text-decoration:none;font-size:13px;padding:7px 11px;border-radius:999px;transition:background .2s,color .2s}
+.nav a:hover,.nav a.active{background:rgba(84,227,153,.12);color:#54e399}
+.wrap{max-width:792px;margin:64px auto 0;padding:40px 16px 64px}
+.hero{background:radial-gradient(at 90% 0%,rgba(84,227,153,.14),transparent 60%),#051f21;color:#fff;border-radius:20px;padding:36px 40px}
+.hero h1{margin:0;font-size:40px;line-height:1.1;font-weight:600;letter-spacing:-1.4px;text-wrap:balance}
+.hero h1 span{color:#54e399}
+.hero p{margin:12px 0 0;color:#b8cdc4;max-width:680px}
+section{padding:44px 0;border-bottom:.8px solid #dfe6e4}
+section:last-of-type{border-bottom:0}
+.eyebrow{margin:0 0 6px;font-size:11px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:#64787a}
+h2{margin:0;font-size:30px;line-height:1.2;font-weight:500;letter-spacing:-.6px}
+.owner{display:inline-block;vertical-align:middle;margin-left:8px;font-size:10px;line-height:1.2;font-weight:600;letter-spacing:1.1px;text-transform:uppercase;padding:3px 9px;border-radius:999px;color:#1a7a4a;background:rgba(84,227,153,.12)}
+.owner.you{color:#8c4900;background:rgba(245,166,35,.12)}
+section p.sub{margin:6px 0 0;font-size:14px;color:#56696a}
+h3{margin:32px 0 6px;font-size:17px;font-weight:500;letter-spacing:-.17px}
+section p{margin:0;color:#2c4243}
+section p.eyebrow{margin:0 0 6px;color:#64787a}
+section p+p,section p.lead{margin-top:12px}
+ul{list-style:none;margin:12px 0 0;padding:0}
+ul li{position:relative;padding:11px 0 11px 22px;color:#3a4f50;border-bottom:.8px solid #dfe6e4}
+ul li:last-child{border-bottom:0}
+ul li::before{content:"";position:absolute;left:2px;top:20px;width:7px;height:7px;border-radius:50%;background:#54e399}
+b{font-weight:600;color:#051f21}
+ol{list-style:none;margin:12px 0 0;padding:0;counter-reset:s}
+ol>li{counter-increment:s;display:flex;gap:16px;align-items:flex-start;padding:12px 0;color:#3a4f50;border-bottom:.8px solid #dfe6e4}
+ol>li:last-child{border-bottom:0}
+ol>li::before{content:counter(s);flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#051f21;color:#7eefc1;font-size:12px;font-weight:600;display:grid;place-items:center}
+ol>li>div{flex:1}
+table{width:100%;margin-top:20px;border-collapse:collapse;font-size:14px;line-height:1.55}
+th{text-align:left;font-size:12px;font-weight:500;color:#56696a;padding:0 12px 8px 0;border-bottom:.8px solid #b9c7c3}
+td{vertical-align:top;padding:11px 12px 11px 0;color:#3a4f50;border-bottom:.8px solid #dfe6e4}
+th:last-child,td:last-child{padding-right:0}
+.n{text-align:right;padding-right:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:600;color:#051f21;border-bottom:0}
+.tag{display:inline-block;font-size:12px;line-height:1.3;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.keep{color:#1a7a4a;background:rgba(84,227,153,.16)}
+.ren{color:#1d5a83;background:#e0edf5}
+.no{color:#46585a;background:#e3e9e8}
+.red{color:#8c4900;background:rgba(245,166,35,.16)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.stat{background:#fff;border:.8px solid #dfe6e4;border-radius:14px;padding:16px 18px}
+.stat strong{display:block;font-size:30px;line-height:1.1;font-weight:600;letter-spacing:-.8px;color:#051f21}
+.stat span{display:block;margin-top:6px;font-size:13px;line-height:1.45;color:#56696a}
+.ccard{margin-top:20px;background:#fff;border:1px solid #dde4e7;border-radius:20px;padding:22px 22px 14px}
+.ch-head{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.clabel{font:700 11px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(5,31,33,.55)}
+.lgd{display:flex;gap:16px;font-size:13px;color:rgba(5,31,33,.72)}.lgd i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.cwrap{position:relative;margin-top:10px}
+#wkchart{display:block;width:100%;height:320px;font-family:"JetBrains Mono",ui-monospace,monospace;touch-action:pan-y}
+#wkchart .gl{stroke:#e4eaed}#wkchart .ax{font-size:11px;fill:rgba(5,31,33,.55)}
+#wkchart .mk{stroke:rgba(5,31,33,.45);stroke-dasharray:3 4}#wkchart .pill{fill:#051f21}#wkchart .pt{font-size:11px;fill:#fff}
+#wkchart .bl{fill:none;stroke:#54e399;stroke-width:2.4;stroke-linejoin:round}#wkchart .ba{fill:rgba(84,227,153,.14)}#wkchart .rl{fill:none;stroke:#051f21;stroke-width:1.8;stroke-linejoin:round}#wkchart .ch{stroke:rgba(5,31,33,.35)}#wkchart .val{font:600 12px Geist,Arial,sans-serif;fill:#051f21}#wkchart .hov{fill:rgba(5,31,33,.05)}
+.tip{position:absolute;top:0;pointer-events:none;background:#051f21;color:#fff;border-radius:10px;padding:8px 12px;font-size:12px;line-height:1.5;white-space:nowrap;box-shadow:0 12px 32px rgba(5,31,33,.2)}
+.tip b{color:#fff;font-weight:600}.tip span{color:#9fe8c4}
+.note{font-size:12px!important;color:#64787a!important;margin-top:10px!important}
+figure{margin:20px 0 0;background:#fff;border:.8px solid #dfe6e4;border-radius:14px;padding:16px 16px 8px}
+figure svg{display:block;width:100%;height:auto;font-family:Geist,"Helvetica Neue",Arial,sans-serif}
+figcaption{font-size:12px;color:#64787a;margin-top:4px}
+.g{stroke:#dfe6e4;stroke-width:1}.ax{font-size:11px;fill:#64787a}
+.band{fill:rgba(245,166,35,.12)}.bl{font-size:11px;font-weight:600;fill:#8c4900}
+.ab{fill:#54e399;fill-opacity:.55}.ao{fill:#051f21;fill-opacity:.75}.lt{fill:none;stroke:#051f21;stroke-width:1.5}
+.v{font-size:12px;font-weight:600;fill:#051f21}.in{font-size:13px;font-weight:600;fill:#0b4a33}.io{font-size:11px;font-weight:600;fill:#fff}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#56696a;margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+footer{border-top:.8px solid #dfe6e4;padding-top:20px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:#64787a}
+@media (max-width:700px){
+ .top-in{flex-wrap:wrap;padding-block:8px}.nav{width:100%}
+ .wrap{margin-top:104px;padding-top:24px}html{scroll-padding-top:120px}
+ .hero{padding:28px 24px}.hero h1{font-size:30px}h2{font-size:25px}
+ .stats{grid-template-columns:minmax(0,1fr)}
+ .stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:.8px solid #dfe6e4}
+ .stack td{display:block;border:0;padding:3px 0}.stack td.n{text-align:left;padding-right:0}
+ .stack td[data-l]::before{content:attr(data-l) ": ";color:#64787a;font-size:12px}
+ .stack td:first-child::before{content:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+<header class="top"><div class="top-in">
+  <a class="brand" href="#top">FlyRank</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#overview" class="active">Overview</a><a href="#timeline">Timeline</a><a href="#blog">Blog</a><a href="#sitewide">Site-wide</a><a href="#google">Google</a><a href="#season">Seasonality</a><a href="#next">Next steps</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+  <h1>Helimeds traffic drop &amp; <span>what comes next</span></h1>
+  <p>Two Google core updates cut Helimeds' search traffic by 82% between November and December 2026. The whole site and every drug topic fell on the same days, and the blog still brings 96% of the traffic that's left.</p>
+</div>
+
+<section id="overview">
+  <p class="eyebrow">01 / Overview</p>
+  <h2>A site-wide drop on two update dates</h2>
+  <p class="sub">Average Google clicks per day, from the late-October peak to the week after the December update</p>
+  <div class="stats">
+    <div class="stat"><strong>717 → 127</strong><span>clicks a day, peak (Oct 26 – Nov 8) vs. now (Dec 16–20)</span></div>
+    <div class="stat"><strong>96%</strong><span>of today's clicks still come from blog content</span></div>
+    <div class="stat"><strong>−70%</strong><span>clicks from Google's AI Overviews and AI Mode in December</span></div>
+  </div>
+  <ul>
+    <li><b>The timing matches Google, not the content.</b> Traffic fell overnight on 12 November and again on 15–16 December. Both dates fall inside Google's November (Nov 10–24) and December (Dec 2–18) core update rollouts.</li>
+    <li><b>Every topic and page type fell together.</b> GLP-1, ED, NAD, B12, glutathione and peptide content, the treatment pages and the homepage all lost ground on the same dates.</li>
+    <li><b>The blog is what's still bringing traffic.</b> It built the site's search traffic from almost nothing to over 700 clicks a day. After both updates it still brings 122 of the 127 clicks a day.</li>
+    <li><b>Google has raised the bar for health sites that sell treatments.</b> Sites that sell prescription and compounded medication now face the strictest review. Credible, independent medical sources are winning the top spots and AI answers instead.</li>
+  </ul>
+</section>
+
+<section id="timeline">
+  <p class="eyebrow">02 / Timeline</p>
+  <h2>Steady growth, then two step drops</h2>
+  <p class="sub">Daily Google clicks, 1 June – 20 December 2026</p>
+  <div class="ccard">
+    <div class="ch-head"><span class="clabel">Clicks per day</span><span class="lgd"><span><i style="background:#54e399"></i>Blog</span><span><i style="background:#051f21"></i>Rest of the site</span></span></div>
+    <div class="cwrap"><svg id="wkchart" role="img" aria-label="Daily clicks for the blog and the rest of the site, June to December 2026"></svg><div class="tip" id="wktip" hidden></div></div>
+  </div>
+  <p class="note">Dashed lines mark the start of Google's November (Nov 10) and December (Dec 2) core update rollouts. Hover or tap the chart to see each day.</p>
+  <p class="lead">Traffic grew every month from June to early November, almost entirely from the blog. It fell by more than half in the week of the November update and recovered partly to about 330 a day in early December. It then fell again as the December update finished rolling out.</p>
+</section>
+
+<section id="blog">
+  <p class="eyebrow">03 / Blog content</p>
+  <h2>The blog built the traffic and still carries it</h2>
+  <p class="sub">Clicks per day from /blog/ and from every other page on the site</p>
+  <table class="stack">
+    <thead><tr><th>Period</th><th class="n">Blog</th><th class="n">All other pages</th><th class="n">Blog share</th></tr></thead>
+    <tbody>
+    <tr><td>Dec 1–14, 2025</td><td class="n">4</td><td class="n">19</td><td class="n">16%</td></tr>
+    <tr><td>August 2026</td><td class="n">698</td><td class="n">21</td><td class="n">97%</td></tr>
+    <tr><td>Oct 26 – Nov 8, 2026 (peak)</td><td class="n">707</td><td class="n">10</td><td class="n">99%</td></tr>
+    <tr><td>Nov 13–25 (after November update)</td><td class="n">213</td><td class="n">8</td><td class="n">96%</td></tr>
+    <tr><td>Dec 1–14</td><td class="n">317</td><td class="n">8</td><td class="n">98%</td></tr>
+    <tr><td>Dec 16–20 (after December update)</td><td class="n">122</td><td class="n">5</td><td class="n">96%</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><b>Almost all of the growth came from the blog.</b> In one year blog traffic went from about 4 to about 700 clicks a day. The rest of the site never went above about 45 a day.</li>
+    <li><b>The rest of the site was declining before either update.</b> Pages outside the blog fell from about 44 clicks a day in July to about 10 by late October, with no update involved.</li>
+    <li><b>Most lost clicks are blog clicks only because that's where the traffic is.</b> When a site-wide reassessment hits a site where 97–99% of clicks come from the blog, most of the clicks lost will be blog clicks.</li>
+    <li><b>Even after both updates, the blog is the site's search channel.</b> It brings 122 clicks a day against 5 from every other page combined.</li>
+  </ul>
+</section>
+
+<section id="sitewide">
+  <p class="eyebrow">04 / Site-wide impact</p>
+  <h2>Every topic and page type was hit</h2>
+  <p class="sub">Clicks per day for each period. An article can count in more than one topic.</p>
+  <table class="stack">
+    <thead><tr><th>Topic or page type</th><th class="n">Oct 26 – Nov 8</th><th class="n">Nov 13–25</th><th class="n">Dec 1–14</th><th class="n">Dec 16–20</th><th>Change</th></tr></thead>
+    <tbody>
+    <tr><td>Peptides (BPC-157, Semax, Selank, Sermorelin, KPV)</td><td class="n">256</td><td class="n">31</td><td class="n">21</td><td class="n">21</td><td><span class="tag red">−92%</span></td></tr>
+    <tr><td>NAD / NMN</td><td class="n">53</td><td class="n">20</td><td class="n">26</td><td class="n">6</td><td><span class="tag red">−89%</span></td></tr>
+    <tr><td>Glutathione</td><td class="n">9</td><td class="n">5</td><td class="n">8</td><td class="n">2</td><td><span class="tag red">−78%</span></td></tr>
+    <tr><td>ED (tadalafil, sildenafil)</td><td class="n">146</td><td class="n">61</td><td class="n">78</td><td class="n">34</td><td><span class="tag red">−77%</span></td></tr>
+    <tr><td>B12 and vitamins</td><td class="n">30</td><td class="n">20</td><td class="n">30</td><td class="n">8</td><td><span class="tag red">−73%</span></td></tr>
+    <tr><td>GLP-1 (tirzepatide, Zepbound, Wegovy, semaglutide)</td><td class="n">186</td><td class="n">77</td><td class="n">156</td><td class="n">52</td><td><span class="tag red">−72%</span></td></tr>
+    <tr><td>Treatment pages</td><td class="n">7</td><td class="n">3</td><td class="n">4</td><td class="n">2</td><td><span class="tag red">−71%</span></td></tr>
+    <tr><td>Homepage</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td><span class="tag no">Flat</span></td></tr>
+    <tr><td>Brand searches ("helimeds")</td><td class="n">2.5</td><td class="n">3.0</td><td class="n">2.4</td><td class="n">3.0</td><td><span class="tag no">Flat</span></td></tr>
+    <tr class="tot"><td>Whole site</td><td class="n">717</td><td class="n">221</td><td class="n">325</td><td class="n">127</td><td><span class="tag red">−82%</span></td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><b>The same share was lost everywhere.</b> Hundreds of articles on unrelated drugs lost 70–90% of their traffic on the same days. This is what a site-level reassessment looks like. It isn't the pattern of a few weak articles being demoted.</li>
+    <li><b>Rankings slipped rather than disappeared.</b> Articles typically moved from positions 4–5 to 6–10. Google still indexes and ranks them; it just trusts the site less for medical questions.</li>
+    <li><b>The commercial pages lost ground too.</b> The treatment pages' average position fell from 16.6 to 25.7 in November and is now about 26. The homepage dropped from 3.5 to 6.6 in November before recovering to 3.1.</li>
+    <li><b>People still look for Helimeds by name.</b> Brand searches are unchanged, so demand for the business is intact. What changed is how Google ranks the site for health questions.</li>
+  </ul>
+</section>
+
+<section id="google">
+  <p class="eyebrow">05 / Google's shift</p>
+  <h2>Health has become Google's most sensitive topic</h2>
+  <p class="sub">Why a telehealth site that sells treatments is judged more strictly than ever</p>
+  <p class="lead">Google treats health content as "Your Money or Your Life": topics where bad information can hurt people. Its November and December 2026 core updates raised that bar again. They favour credible, independent medical sources over websites that also sell the medication they write about.</p>
+  <ul>
+    <li><b>Selling the product changes how the content is judged.</b> Helimeds sells prescription and compounded GLP-1s, ED medication, NAD, B12 and peptides. Advice from a seller of that drug now tends to rank below advice from clinical and academic sources, however well it's written.</li>
+    <li><b>AI answers moved to other sources.</b> Before December, AI Overviews and AI Mode brought about half of Helimeds' clicks (166 of 325 a day). That fell to 49 a day, and AI impressions fell from about 10,100 to 4,700 a day.</li>
+    <li><b>The top answer spots went first.</b> For example, "how long can compounded tirzepatide be out of the fridge" fell from position 1.3 to 7.0. Google now gives that spot to sources it trusts more.</li>
+    <li><b>Every category Helimeds sells was affected.</b> The November update hit peptides hardest. The December update hit GLP-1, ED, NAD, B12 and glutathione content by 67–77% each.</li>
+  </ul>
+</section>
+
+
+<section id="season">
+  <p class="eyebrow">06 / Seasonality</p>
+  <h2>The holidays explain only a small part</h2>
+  <p class="sub">What year-end search demand can and can't account for</p>
+  <p class="lead">Search demand often dips in late December and picks up again in mid-January, and some traffic should come back with it. Seasonality doesn't explain this drop, though:</p>
+  <ul>
+    <li><b>Both drops happened overnight.</b> Clicks went from 650 to 212 a day between 11 and 13 November, and from 295 to 127 between 14 and 16 December. Seasonal dips build gradually.</li>
+    <li><b>The November drop came six weeks before the holidays.</b></li>
+    <li><b>Rankings fell, not just clicks.</b> Lower positions and lost AI citations don't come back with demand. They usually return at a later core update, once the site has improved.</li>
+  </ul>
+</section>
+
+<section id="next">
+  <p class="eyebrow">07 / Next steps</p>
+  <h2>Rebuild trust across the whole site</h2>
+  <p class="sub">The December update finished rolling out on 18 December. Recovery usually shows at a later core update, once these changes are live.</p>
+  <ol>
+    <li><div><b>Finish the doctor profiles.</b> <span class="owner you">Helimeds</span><br>Helimeds already works with real doctors, and each profile has a photo, name, speciality, biography and credentials. The last step is to make every doctor's education and job roles match their LinkedIn profile, so Google and readers can verify each detail.</div></li>
+    <li><div><b>Show who stands behind the treatments.</b> <span class="owner you">Helimeds</span><br>Add these to the treatment pages, the homepage and the About page, since Google judges the whole site:
+      <ul>
+        <li>Partner pharmacies and their licences</li>
+        <li>Who prescribes, and how a consultation works</li>
+        <li>Clear wording about compounded medication</li>
+        <li>Contact details, an editorial policy and genuine patient reviews</li>
+      </ul></div></li>
+    <li><div><b>Make the content cleanup stricter.</b> <span class="owner">FlyRank</span><br>FlyRank has started removing and merging low-value pages. We'll go further, applying a stricter standard across the whole site. Any page that is thin, outdated or overlaps another page, or has no realistic search value, gets removed, noindexed or merged into one stronger guide with a redirect. First merges: the separate "can I take tadalafil with X" posts, the "B12 and X" posts, and the "gaining weight on Wegovy / GLP-1" posts.</div></li>
+    <li><div><b>Rework the biggest losers.</b> <span class="owner">FlyRank</span><br>Start with the tirzepatide storage and Zepbound dosing articles. Each gets a direct answer at the top, sourced to the drug label, the pharmacy or published studies. Each also gets details only Helimeds can give, such as partner pharmacies' actual beyond-use dates and quotes from its own doctors.</div></li>
+    <li><div><b>Build on what still works.</b> <span class="owner">FlyRank</span><br>Improve and expand the articles that still perform and haven't dropped significantly, so they keep their rankings and lift the site's topics around them:
+      <ul>
+        <li><code>ozempic-to-mounjaro-conversion-chart</code>: 10.1 → 14.8 clicks a day</li>
+        <li><code>can-you-take-the-wegovy-pill-every-other-day</code>: 5.8 → 10.2</li>
+        <li><code>semax-dosage</code>: 8.5 → 7.0</li>
+        <li><code>how-much-weight-do-you-lose-on-ozempic</code>: 0.5 → 2.8</li>
+        <li><code>bpc-157-on-empty-stomach</code>: 1.9 → 2.8</li>
+        <li>Peptide articles as a group held steady at 21 clicks a day through the December update.</li>
+      </ul></div></li>
+    <li><div><b>Keep selling separate from medical advice.</b> <span class="owner you">Helimeds</span><br>Keep calls to buy in a clearly marked block, never inside dosing or safety guidance.</div></li>
+    <li><div><b>Track recovery weekly.</b> <span class="owner">FlyRank</span><br>Watch the top 20 losing articles, AI Overview citations for their main questions, and which sources Google now shows in their place.</div></li>
+  </ol>
+</section>
+
+<footer><span>FlyRank · Helimeds traffic drop report</span><span>December 2026</span></footer>
+</main>
+<script>
+{
+  const blog=[223,288,300,312,263,232,247,360,312,305,329,342,304,330,420,415,351,358,320,291,312,408,393,371,379,399,351,402,490,452,517,467,392,348,443,535,600,712,622,579,520,513,607,562,554,540,495,488,542,569,557,600,633,605,650,655,709,772,724,701,670,571,602,700,726,696,706,670,606,629,764,695,664,731,690,607,749,797,772,727,788,695,665,642,808,710,756,698,655,579,610,726,716,740,705,711,600,606,706,789,778,789,745,691,733,811,809,815,752,699,544,599,696,716,697,687,596,520,570,602,537,605,512,527,490,505,547,553,600,526,575,567,590,639,643,654,632,560,517,578,647,695,745,712,667,611,625,752,764,703,731,623,639,810,724,761,756,749,625,609,649,709,572,633,319,205,201,207,223,206,213,225,232,239,220,211,206,184,231,234,274,289,259,303,318,326,330,279,298,343,380,336,344,310,281,299,287,247,155,122,117,95,120];
+  const rest=[43,41,44,48,34,29,32,35,20,26,25,23,17,20,31,21,13,17,10,8,20,49,48,47,40,45,27,37,41,43,46,32,46,37,54,47,49,54,50,34,38,39,48,59,31,37,30,26,18,25,36,33,22,23,24,19,13,17,33,15,19,15,20,17,27,32,28,21,19,20,16,27,16,21,26,22,20,20,32,21,19,20,11,19,23,23,15,22,15,11,19,24,28,24,20,16,20,14,14,22,19,10,21,14,12,23,102,22,14,23,12,12,26,31,20,16,20,10,9,18,17,19,9,18,14,15,18,12,15,14,13,16,19,21,19,26,25,19,15,13,17,15,12,10,9,7,8,7,14,10,7,4,8,9,10,7,8,10,22,14,14,17,12,17,14,7,3,12,5,10,12,12,11,4,4,7,9,10,6,5,9,6,12,7,11,5,7,3,6,13,12,9,15,5,5,5,9,8,13,6,4,2,3];
+  const d0=new Date(2026,5,1),day=i=>new Date(2026,5,1+i),fmt=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  const marks=[{i:162,t:"Nov core update",row:0},{i:184,t:"Dec core update",row:1}];
+  const svg=document.getElementById('wkchart'),tip=document.getElementById('wktip');
+  let geo=null;
+  const draw=()=>{
+    const W=svg.clientWidth,H=320,L=40,R=10,T=58,B=30,max=900,n=blog.length;
+    const x=i=>L+(W-L-R)*i/(n-1),y=v=>T+(H-T-B)*(1-v/max);
+    let h='';
+    for(let t=0;t<=max;t+=300)h+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${L-8}" y="${y(t)+4}" text-anchor="end">${t}</text>`;
+    for(let i=0;i<n;i++){const d=day(i);if(d.getDate()===1&&(W>520||d.getMonth()%2===1))h+=`<text class="ax" x="${x(i)}" y="${H-8}" text-anchor="${i===0?'start':'middle'}">${fmt(d)}</text>`;}
+    const pb=blog.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' '),pr=rest.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+    h+=`<polygon class="ba" points="${x(0)},${y(0)} ${pb} ${x(n-1)},${y(0)}"/>`;
+    marks.forEach(m=>{const mx=x(m.i),py=8+m.row*24,tw=m.t.length*6.8+16,px=Math.min(Math.max(mx-tw/2,L),W-R-tw);
+      h+=`<line class="mk" x1="${mx}" x2="${mx}" y1="${py+18}" y2="${y(0)}"/><rect class="pill" x="${px}" y="${py}" width="${tw}" height="19" rx="6"/><text class="pt" x="${px+tw/2}" y="${py+13.5}" text-anchor="middle">${m.t}</text>`;});
+    h+=`<polyline class="bl" points="${pb}"/><polyline class="rl" points="${pr}"/>`;
+    const pk=blog.indexOf(Math.max(...blog)),ls=n-1;
+    h+=`<circle cx="${x(pk)}" cy="${y(blog[pk])}" r="3.5" fill="#31c97a"/><text class="val" x="${x(pk)}" y="${y(blog[pk])-9}" text-anchor="middle">${blog[pk]}</text>`;
+    h+=`<circle cx="${x(ls)}" cy="${y(blog[ls])}" r="3.5" fill="#31c97a"/><text class="val" x="${x(ls)-6}" y="${y(blog[ls])-9}" text-anchor="end">${blog[ls]}</text>`;
+    h+=`<line class="ch" id="cx" x1="0" x2="0" y1="${T}" y2="${y(0)}" visibility="hidden"/>`;
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h;geo={L,R,W,n};
+  };
+  const show=e=>{if(!geo)return;const r=svg.getBoundingClientRect(),f=(e.clientX-r.left-geo.L)/(geo.W-geo.L-geo.R),i=Math.round(f*(geo.n-1));
+    if(i<0||i>=geo.n){hide();return;}
+    const cx=document.getElementById('cx'),px=geo.L+(geo.W-geo.L-geo.R)*i/(geo.n-1);cx.setAttribute('x1',px);cx.setAttribute('x2',px);cx.setAttribute('visibility','visible');
+    const t=blog[i]+rest[i];tip.innerHTML=`<b>${day(i).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</b><br><span>Blog ${blog[i]}</span> · Rest of the site ${rest[i]}<br>${t} clicks in total · blog ${Math.round(blog[i]/t*100)}%`;
+    tip.hidden=false;const w=tip.offsetWidth;tip.style.left=Math.min(Math.max(px-w/2,0),r.width-w)+'px';tip.style.top='64px';};
+  const hide=()=>{tip.hidden=true;const cx=document.getElementById('cx');cx&&cx.setAttribute('visibility','hidden');};
+  svg.addEventListener('pointermove',show);svg.addEventListener('pointerdown',show);svg.addEventListener('pointerleave',hide);
+  const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+{
+  for (const t of document.querySelectorAll('table.stack')) {
+    const h = [...t.tHead.rows[0].cells].map(c => c.textContent);
+    for (const r of t.tBodies[0].rows) [...r.cells].forEach((c, i) => { if (i) c.dataset.l = h[i]; });
+  }
+  const links = [...document.querySelectorAll('.nav a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  const io = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  secs.forEach(s => s && io.observe(s));
+}
+</script>
+</body>
+</html>
